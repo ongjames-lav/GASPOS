@@ -11,7 +11,7 @@ import { useSettings } from '../state/settings';
 import { ProductLocation } from './ProductLocation';
 import type { ProductAdmin, TaxClass } from '../types';
 
-const field = 'h-11 rounded-xl border border-outline-variant bg-white px-3 text-[14px] text-on-surface outline-none focus:border-brand';
+const field = 'field-control h-11';
 
 const BLANK: ProductAdmin = {
   id: 0, sku: '', name: '', category: '', price: 0, cost: 0, barcode: '', unit: 'pc', taxClassId: null,

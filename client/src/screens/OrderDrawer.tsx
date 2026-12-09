@@ -322,7 +322,7 @@ export function CustomerPicker({
 
   return (
     <Overlay onClose={onClose} className="items-center justify-center">
-      <div className="flex h-[560px] max-h-[90dvh] w-[560px] max-w-[calc(100%-1.5rem)] flex-col overflow-hidden rounded-[20px] bg-white shadow-sheet">
+      <div className="flex h-[560px] max-h-[90dvh] w-[560px] max-w-[calc(100%-1.5rem)] flex-col overflow-hidden rounded-2xl bg-white shadow-sheet">
         <div className="flex items-center justify-between border-b border-surface-container px-6 py-4">
           <h2 className="font-serif text-xl text-on-surface">Invoice customer</h2>
           <button type="button" onClick={onClose} aria-label="Close customer picker" className="text-outline">

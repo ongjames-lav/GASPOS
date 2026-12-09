@@ -58,7 +58,7 @@ export function TodayOrders() {
   return (
     <div className="flex min-h-full flex-col bg-surface">
       <AppHeader />
-      <main className="mx-auto flex w-full max-w-[1180px] flex-1 flex-col gap-4 px-6 py-5">
+      <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-4 px-6 py-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="text-balance font-serif text-2xl text-on-surface">Today's sales</h1>
@@ -91,7 +91,7 @@ export function TodayOrders() {
                 type="button"
                 aria-pressed={on}
                 onClick={() => setFilter(f.value)}
-                className={`h-10 rounded-full px-4 text-[13px] transition-colors ${on ? 'bg-brand-tint font-semibold text-brand' : 'bg-white text-on-surface-variant hover:bg-surface-container-low'}`}
+                className={`h-10 rounded-lg px-4 text-[13px] transition-colors ${on ? 'bg-brand-tint font-semibold text-brand' : 'bg-white text-on-surface-variant hover:bg-surface-container-low'}`}
               >
                 {f.label} <span className="tnum">{count}</span>
               </button>
@@ -105,12 +105,12 @@ export function TodayOrders() {
 
         <div className="flex flex-col gap-2">
           {shown.map((o) => (
-            <div key={o.number} className="flex items-center gap-5 rounded-[20px] bg-white p-5 shadow-tile sm:p-6">
+            <div key={o.number} className="flex items-center gap-5 rounded-2xl bg-white p-5 shadow-tile sm:p-6">
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-serif text-[18px] text-on-surface">{o.number}</span>
-                  <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${STAGES[o.stage].tone}`}>{STAGES[o.stage].label}</span>
-                  {o.dr && <span className="rounded-full bg-surface-container px-2.5 py-1 text-[11px] font-semibold text-on-surface-variant">{o.dr}</span>}
+                  <span className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${STAGES[o.stage].tone}`}>{STAGES[o.stage].label}</span>
+                  {o.dr && <span className="rounded-full bg-surface-container px-2.5 py-1 text-xs font-semibold text-on-surface-variant">{o.dr}</span>}
                 </div>
                 <div className="mt-0.5 truncate text-[13px] text-on-surface-variant">
                   {o.customer} • {o.items} item{o.items === 1 ? '' : 's'} • {o.associate} • {clockTime(o.at)}
@@ -123,7 +123,7 @@ export function TodayOrders() {
                 </div>
               </div>
               {o.receipt && <Link to={`/invoice/${encodeURIComponent(o.number)}`}
-                className="shrink-0 rounded-lg bg-brand-tint px-3 py-2 text-sm font-medium text-brand">Invoice</Link>}
+                className="flex h-10 shrink-0 items-center rounded-lg bg-brand-tint px-4 text-sm font-bold text-brand">Invoice</Link>}
               {o.stage === 'complete' && can('counter.use') && (
                 <button
                   type="button"

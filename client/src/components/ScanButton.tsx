@@ -139,7 +139,7 @@ function ScanOverlay({ formats, label, onClose, onSku }: { formats: string[]; la
       </div>
 
       <div className="relative flex flex-1 items-center justify-center">
-        {!unavailable && <div className="h-64 w-64 rounded-[24px] border-4 border-white/80" />}
+        {!unavailable && <div className="h-64 w-64 rounded-3xl border-4 border-white/80" />}
         {(unavailable || message) && (
           <p role="status" className="absolute bottom-10 max-w-md rounded-2xl bg-black/70 px-5 py-3 text-center text-[16px] text-white">
             {unavailable

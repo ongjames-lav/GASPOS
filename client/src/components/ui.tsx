@@ -94,10 +94,10 @@ export function Chip({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`h-[52px] flex-shrink-0 rounded-full px-5 text-[14px] font-medium transition-all ${
+      className={`h-12 flex-shrink-0 rounded-lg border px-5 text-[14px] font-semibold transition-colors ${
         active
-          ? 'bg-brand text-white shadow-[0_8px_18px_rgba(15,107,58,0.18)]'
-          : 'bg-surface-container-lowest text-on-surface-variant shadow-[0_4px_16px_rgba(0,0,0,0.03)] hover:text-on-surface'
+          ? 'border-brand bg-brand text-white'
+          : 'border-outline-variant bg-white text-on-surface-variant hover:border-outline hover:text-on-surface'
       }`}
     >
       {children}
@@ -197,7 +197,7 @@ const STATUS_STYLES: Record<OrderStatus, string> = {
 
 export function StatusPill({ status }: { status: OrderStatus }) {
   return (
-    <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${STATUS_STYLES[status]}`}>
+    <span className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${STATUS_STYLES[status]}`}>
       {humanise(status)}
     </span>
   );

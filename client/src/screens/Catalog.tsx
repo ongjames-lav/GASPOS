@@ -172,7 +172,7 @@ export function Catalog() {
         }}
       />
 
-      <main className="flex-1 px-6 py-5">
+      <main className="mx-auto w-full max-w-[1280px] flex-1 px-6 py-5">
         {!online && (
           <div className="mb-4 flex items-center gap-3 rounded-xl bg-amber-tint px-4 py-3 text-amber-warn">
             <Icon name="wifi_off" className="text-[20px]" />
@@ -293,7 +293,7 @@ export function Catalog() {
                 type="button"
                 onClick={() => setAllCategories((open) => !open)}
                 aria-expanded={allCategories}
-                className="h-[52px] flex-shrink-0 rounded-full px-4 text-[14px] font-medium text-brand hover:bg-brand-tint"
+                className="h-[52px] flex-shrink-0 rounded-lg px-4 text-[14px] font-medium text-brand hover:bg-brand-tint"
               >
                 {allCategories ? 'Fewer categories' : `${categories.length - 10} more`}
               </button>
@@ -352,7 +352,7 @@ export function Catalog() {
           key={lastAdded?.n ?? 'order'}
           type="button"
           onClick={() => navigate('/order')}
-          className={`flex h-16 items-center gap-4 rounded-[14px] bg-brand px-5 text-white ${lastAdded && Date.now() - lastAdded.n < 1500 ? 'animate-bump' : ''} shadow-[0_12px_28px_rgba(15,107,58,0.32)] transition-all hover:bg-brand-dark active:scale-[0.98]`}
+          className={`flex h-16 items-center gap-4 rounded-xl bg-brand px-5 text-white ${lastAdded && Date.now() - lastAdded.n < 1500 ? 'animate-bump' : ''} shadow-[0_12px_28px_rgba(15,107,58,0.32)] transition-all hover:bg-brand-dark active:scale-[0.98]`}
         >
           <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-white/10">
             <Icon name="shopping_bag" className="text-[22px]" />

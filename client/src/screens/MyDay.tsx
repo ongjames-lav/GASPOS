@@ -38,7 +38,7 @@ export function MyDay() {
     <div className="flex min-h-full flex-col bg-surface">
       <AppHeader />
 
-      <main className="flex flex-1 flex-col gap-5 px-6 py-5">
+      <main className="mx-auto w-full max-w-[1280px] flex flex-1 flex-col gap-5 px-6 py-5">
         <h1 className="font-serif text-[24px] text-on-surface">My day</h1>
 
         {day.loading && !data && <Spinner label="Loading your day" />}
@@ -88,7 +88,7 @@ export function MyDay() {
 
 function Tile({ icon, label, value, hint }: { icon: string; label: string; value: string; hint?: string }) {
   return (
-    <div className="rounded-[18px] bg-white p-5 shadow-tile">
+    <div className="rounded-2xl bg-white p-5 shadow-tile">
       <Icon name={icon} className="text-[22px] text-brand" />
       <div className="tnum mt-2 text-[24px] font-bold text-on-surface">{value}</div>
       <div className="text-[13px] text-on-surface-variant">{label}</div>
@@ -109,7 +109,7 @@ function OrderList({
   note: (order: OrderSummary) => string;
 }) {
   return (
-    <section className="flex flex-col gap-2 rounded-[18px] bg-white p-5 shadow-tile">
+    <section className="flex flex-col gap-2 rounded-2xl bg-white p-5 shadow-tile">
       <h2 className="text-[12px] font-semibold text-outline">{title}</h2>
       {orders.length === 0 ? (
         <EmptyState icon="inbox" title={empty} />

@@ -7,7 +7,8 @@ import { useId } from 'react';
  */
 
 // Muted enough to sit beside the neutral chrome, far enough apart to tell grades apart.
-const GRADE_COLORS = ['#2f7d57', '#c27a1a', '#3d6fa3', '#b4533c', '#6c7a89', '#7a5c99', '#8a8a2a', '#2e8a8a'];
+// Each reaches 4.5:1 against white so a grade can be printed in white on its own colour.
+const GRADE_COLORS = ['#1f6f4a', '#a85f00', '#2c5f95', '#a3402b', '#55626f', '#6a4a8a', '#6f6f1a', '#1f7070'];
 
 /** The same grade name always gets the same colour, on every screen. */
 export function gradeColor(name: string): string {
@@ -34,7 +35,7 @@ export function tankLevel(book: number, capacity: number): { percent: number; st
 const stateBadge: Record<TankLevel, { text: string; className: string } | null> = {
   ok: null,
   unknown: null,
-  low: { text: 'Low', className: 'bg-amber-tint text-[#8a4b00]' },
+  low: { text: 'Low', className: 'bg-amber-tint text-amber-ink' },
   critical: { text: 'Critical', className: 'bg-error-container text-on-error-container' },
 };
 
@@ -77,7 +78,7 @@ export function TankGauge({ code, name, grade, capacity, book, measured, size = 
         <span className="font-semibold">{code}</span>
         {badge && <span className={`rounded-md px-1.5 py-0.5 text-xs font-semibold ${badge.className}`}>{badge.text}</span>}
       </div>
-      <div className="flex items-center gap-1.5 text-sm text-on-surface-variant"><GradeDot name={grade} />{grade}</div>
+      <div className="mt-1"><GradeTab name={grade} /></div>
       <div className="tnum mt-1 text-2xl font-semibold leading-none">{liters(book)} <span className="text-sm font-medium text-outline">L</span></div>
       <div className="tnum mt-1 text-sm text-outline">{Math.round(percent)}% of {liters(capacity)} L</div>
       {difference != null && <div className="tnum mt-0.5 text-sm text-outline">
@@ -100,7 +101,7 @@ export function VarianceBar({ value, scale = 5 }: { value: number | null; scale?
   if (value == null) return <span className="text-outline">—</span>;
   const share = Math.min(1, Math.abs(value) / scale);
   const off = value !== 0;
-  return <div className="flex items-center gap-2">
+  return <div className="flex items-center justify-end gap-2">
     <div className="relative h-2.5 w-24 rounded-full bg-surface-container" role="img"
       aria-label={off ? `${value > 0 ? 'Over' : 'Under'} by ${Math.abs(value).toFixed(3)} liters` : 'Meter agrees'}>
       <span className="absolute left-1/2 top-0 h-full w-px bg-outline-variant" />
@@ -110,6 +111,11 @@ export function VarianceBar({ value, scale = 5 }: { value: number | null; scale?
     </div>
     <span className={`tnum ${off ? 'font-semibold text-error' : 'text-outline'}`}>{value.toFixed(3)}</span>
   </div>;
+}
+
+/** The exit tab: a grade's name on its own colour, the same chip on pumps, tanks and sale lines. */
+export function GradeTab({ name, className = '' }: { name: string; className?: string }) {
+  return <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-[13px] font-bold leading-5 text-white ${className}`} style={{ backgroundColor: gradeColor(name) }}>{name}</span>;
 }
 
 /** A fuel dispenser drawn in its grade's colour. The window shows the grade's first letter so pumps differ without colour. */
@@ -135,14 +141,14 @@ export function LowFuelAlert({ tanks }: { tanks: AlertTank[] | undefined }) {
   if (!low.length) return null;
   const critical = low.some((row) => row.state === 'critical');
   return <div role="alert" className={`rounded-2xl border p-3 ${critical ? 'border-error/40 bg-error-container/50' : 'border-amber-warn/40 bg-amber-tint'}`}>
-    <div className={`text-sm font-semibold ${critical ? 'text-on-error-container' : 'text-[#8a4b00]'}`}>
+    <div className={`text-sm font-semibold ${critical ? 'text-on-error-container' : 'text-amber-ink'}`}>
       {critical ? 'Fuel is almost out' : 'Fuel is running low'} · order a delivery
     </div>
     <ul className="mt-2 grid gap-2">
       {low.map(({ tank, percent, state }) => <li key={tank.id} className="flex items-center gap-3 text-sm">
-        <span className="flex w-36 shrink-0 items-center gap-1.5 font-medium"><GradeDot name={tank.grade} />{tank.grade} · {tank.code}</span>
+        <span className="flex w-40 shrink-0 items-center gap-2 font-semibold"><GradeTab name={tank.grade} />{tank.code}</span>
         <div className="h-2.5 min-w-0 flex-1 overflow-hidden rounded-full bg-white/70" role="img" aria-label={`${Math.round(percent)} percent full`}>
-          <div className="h-full rounded-full" style={{ width: `${Math.max(percent, 2)}%`, backgroundColor: state === 'critical' ? '#ba1a1a' : '#d97706' }} />
+          <div className="h-full rounded-full" style={{ width: `${Math.max(percent, 2)}%`, backgroundColor: state === 'critical' ? 'var(--color-error)' : 'var(--color-amber-warn)' }} />
         </div>
         <span className="tnum w-28 shrink-0 text-right text-on-surface-variant">{liters(tank.bookLiters)} L · {Math.round(percent)}%</span>
       </li>)}

@@ -25,7 +25,7 @@ function StatutoryEditor() {
   const types = useAsync<SpecialDiscount[]>(() => api.specialDiscounts(), 'special-discounts');
   const [error, setError] = useState<string | null>(null);
   const [code, setCode] = useState('');
-  const input = 'h-11 rounded-xl border border-outline-variant bg-white px-3 text-[14px] text-on-surface outline-none focus:border-brand';
+  const input = 'field-control h-11';
 
   const save = async (row: Omit<SpecialDiscount, 'id'> & { id?: number }) => {
     setError(null);
@@ -76,7 +76,7 @@ function StatutoryEditor() {
 
 function StatutoryRow({ row, onSave }: { row: SpecialDiscount; onSave: (row: SpecialDiscount) => Promise<void> }) {
   const [draft, setDraft] = useState(row);
-  const input = 'h-11 min-w-0 rounded-xl border border-outline-variant bg-white px-3 text-[14px] text-on-surface outline-none focus:border-brand';
+  const input = 'field-control h-11 min-w-0';
   const set = (patch: Partial<SpecialDiscount>) => setDraft((d) => ({ ...d, ...patch }));
 
   return (

@@ -141,7 +141,7 @@ function ProductsView() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <label className="flex h-12 flex-1 items-center gap-2 rounded-xl bg-white px-3 shadow-sm">
+          <label className="field-control flex h-12 flex-1 items-center gap-2">
             <Icon name="search" className="text-[20px] text-outline" />
             <input
               value={term}
@@ -158,7 +158,7 @@ function ProductsView() {
               setPage(1);
             }}
             aria-label="Category"
-            className="h-12 rounded-xl bg-white px-3 text-[14px] text-on-surface shadow-sm outline-none"
+            className="field-control h-12"
           >
             <option value="">All categories</option>
             {categories.data?.map((c) => (
@@ -275,11 +275,11 @@ function Tile({
       <div className="flex min-w-0 flex-1 flex-col">
         <button type="button" onClick={onOpen} disabled={readOnly} className="min-w-0 text-left disabled:cursor-default">
           <span className="line-clamp-2 text-[13px] font-medium leading-snug text-on-surface hover:text-brand">{row.name}</span>
-          <span className="block truncate text-[11px] text-outline">{row.sku}</span>
+          <span className="block truncate text-xs text-outline">{row.sku}</span>
           <span className="tnum block truncate text-[12px] font-semibold text-on-surface">{formatMoney(row.price)}</span>
         </button>
         <div className="mt-auto flex items-center justify-between gap-2 pt-1">
-          <span className="truncate text-[11px] text-on-surface-variant">
+          <span className="truncate text-xs text-on-surface-variant">
             {row.active ? row.category : 'Retired'}
           </span>
           {/* The ::after widens the small pill to a full tap target. */}
@@ -295,7 +295,7 @@ function Tile({
         {carriedBy && businesses.length > 0 && (
           <span
             title={where || 'No business carries this product yet'}
-            className={`mt-1 truncate text-[11px] ${carriedBy.length === 0 ? 'text-amber-warn' : 'text-outline'}`}
+            className={`mt-1 truncate text-xs ${carriedBy.length === 0 ? 'text-amber-warn' : 'text-outline'}`}
           >
             {carriedBy.length === 0 ? 'In no business yet' : `In ${carriedBy.length} of ${businesses.length} businesses`}
           </span>
@@ -343,7 +343,7 @@ function StockDialog({ row, business, branch, onClose, onSaved }: { row: Product
           event.preventDefault();
           if (valid && !busy) void save();
         }}
-        className="flex w-[440px] max-w-[calc(100%-1.5rem)] flex-col gap-4 rounded-[20px] bg-white p-6 shadow-sheet"
+        className="flex w-[440px] max-w-[calc(100%-1.5rem)] flex-col gap-4 rounded-2xl bg-white p-6 shadow-sheet"
       >
         <div>
           <h2 className="truncate font-serif text-[20px] text-on-surface">{row.name}</h2>
@@ -371,14 +371,14 @@ function StockDialog({ row, business, branch, onClose, onSaved }: { row: Product
           onChange={(event) => setAmount(event.target.value)}
           aria-label={move === 'set' ? 'New count' : 'Quantity'}
           placeholder={move === 'set' ? 'New count' : 'Quantity'}
-          className="tnum h-12 rounded-xl border border-outline-variant px-3 text-[18px] outline-none focus:border-brand"
+          className="tnum h-12 field-control text-[18px] outline-none focus:border-brand"
         />
         <input
           value={reason}
           onChange={(event) => setReason(event.target.value)}
           aria-label="Reason"
           list="stock-reasons"
-          className="h-12 rounded-xl border border-outline-variant px-3 text-[14px] outline-none focus:border-brand"
+          className="h-12 field-control"
         />
         <datalist id="stock-reasons">
           {['Delivery received', 'Customer return', 'Damaged', 'Lost', 'Display unit', 'Stock take', 'Correction'].map((r) => (

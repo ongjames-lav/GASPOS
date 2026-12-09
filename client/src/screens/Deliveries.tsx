@@ -55,7 +55,7 @@ export function Deliveries() {
   return (
     <div className="flex min-h-full flex-col bg-surface">
       <AppHeader />
-      <main className="mx-auto flex w-full max-w-[1180px] flex-1 flex-col gap-4 px-6 py-5">
+      <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-4 px-6 py-5">
         <div>
           <h1 className="font-serif text-[24px] text-on-surface">Deliveries</h1>
           <p className="text-[13px] text-outline">Delivery receipts are not invoices. An open one is billed from the counter queue, which issues the sales invoice.</p>
@@ -68,7 +68,7 @@ export function Deliveries() {
               type="button"
               aria-pressed={filter === f.value}
               onClick={() => setFilter(f.value)}
-              className={`h-10 rounded-full px-4 text-[13px] ${filter === f.value ? 'bg-brand-tint font-semibold text-brand' : 'bg-white text-on-surface-variant hover:bg-surface-container-low'}`}
+              className={`h-10 rounded-lg px-4 text-[13px] ${filter === f.value ? 'bg-brand-tint font-semibold text-brand' : 'bg-white text-on-surface-variant hover:bg-surface-container-low'}`}
             >
               {f.label}
             </button>
@@ -90,8 +90,8 @@ export function Deliveries() {
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-serif text-[18px] text-on-surface">{r.number}</span>
-                  <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${TONE[r.status]}`}>{r.status}</span>
-                  {r.overdue && <span className="rounded-full bg-error/10 px-2.5 py-1 text-[11px] font-semibold text-error">{r.ageDays} days</span>}
+                  <span className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${TONE[r.status]}`}>{r.status}</span>
+                  {r.overdue && <span className="rounded-full bg-error/10 px-2.5 py-1 text-xs font-semibold text-error">{r.ageDays} days</span>}
                   {r.invoice && <span className="text-[12px] text-outline">SI {r.invoice}</span>}
                 </div>
                 <div className="mt-0.5 truncate text-[13px] text-on-surface-variant">
@@ -135,7 +135,7 @@ export function Deliveries() {
           <p className="text-[14px] text-on-surface-variant">The stock goes back on the shelf and the order is cancelled.</p>
           <label className="flex flex-col gap-1 text-[12px] font-semibold text-on-surface-variant">
             Why
-            <input value={reason} onChange={(e) => setReason(e.target.value)} maxLength={200} className="h-12 rounded-xl border border-outline-variant bg-white px-3 text-[15px] font-normal text-on-surface outline-none focus:border-brand" />
+            <input value={reason} onChange={(e) => setReason(e.target.value)} maxLength={200} className="h-12 field-control font-normal text-on-surface outline-none focus:border-brand" />
           </label>
         </DialogShell>
       )}

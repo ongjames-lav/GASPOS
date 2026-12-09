@@ -33,7 +33,7 @@ export function MyList() {
     <div className="flex min-h-full flex-col bg-surface">
       <ClientHeader />
 
-      <main className="grid flex-1 grid-cols-12 gap-6 px-6 py-6">
+      <main className="mx-auto w-full max-w-[1280px] grid flex-1 grid-cols-12 gap-6 px-6 py-6">
         <section className="col-span-7 flex flex-col gap-3">
           <h1 className="font-serif text-[28px] text-on-surface">My list</h1>
 
@@ -45,7 +45,7 @@ export function MyList() {
             const key = lineKey(line);
             const options = line.options.map((option) => option.value).filter(Boolean).join(' • ');
             return (
-              <article key={key} className="flex items-center gap-4 rounded-[18px] bg-white p-3 shadow-tile">
+              <article key={key} className="flex items-center gap-4 rounded-2xl bg-white p-3 shadow-tile">
                 <img
                   src={assetUrl(line.imageUrl)}
                   alt=""
@@ -74,7 +74,7 @@ export function MyList() {
           </Link>
         </section>
 
-        <aside className="col-span-5 flex flex-col gap-4 self-start rounded-[18px] bg-white p-5 shadow-tile">
+        <aside className="col-span-5 flex flex-col gap-4 self-start rounded-2xl bg-white p-5 shadow-tile">
           <h2 className="font-serif text-[20px] text-on-surface">Want us to follow up?</h2>
 
           <label className="flex flex-col gap-1.5">
@@ -107,7 +107,7 @@ export function MyList() {
             type="button"
             onClick={() => void done()}
             disabled={!canSave}
-            className="flex h-16 items-center justify-center gap-2 rounded-[14px] bg-brand text-[18px] font-semibold text-white shadow-action transition-all hover:bg-brand-dark active:scale-[0.99] disabled:opacity-50 disabled:shadow-none"
+            className="flex h-16 items-center justify-center gap-2 rounded-xl bg-brand text-[18px] font-semibold text-white shadow-action transition-all hover:bg-brand-dark active:scale-[0.99] disabled:opacity-50 disabled:shadow-none"
           >
             <Icon name="support_agent" className="text-[24px]" />
             Done, call an associate

@@ -18,14 +18,14 @@ export function Customers() {
 
   return <div className="flex min-h-full flex-col bg-surface">
     <AppHeader />
-    <main className="mx-auto grid w-full max-w-[1180px] gap-4 px-4 py-5 sm:px-6">
+    <main className="mx-auto grid w-full max-w-[1280px] gap-4 px-4 py-5 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-balance font-serif text-2xl">Invoice customers</h1>
         <Link to="/customers/new" className="flex h-12 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-white">
           <Icon name="person_add" /> Add customer
         </Link>
       </div>
-      <label className="flex h-12 items-center gap-2 rounded-xl border border-outline-variant/50 bg-white px-3">
+      <label className="flex h-12 items-center gap-2 field-control">
         <Icon name="search" className="text-outline" />
         <input className="min-w-0 flex-1 bg-transparent" type="search" value={search}
           placeholder="Search name, company, mobile or TIN" aria-label="Search invoice customers"
@@ -46,7 +46,7 @@ export function Customers() {
         </div>}
         {details.error && <Banner icon="error">{details.error}</Banner>}
         {selected && details.loading && <Spinner label="Loading customer details" />}
-        {customer && <section className="grid gap-6 rounded-[20px] bg-white p-5 shadow-tile sm:p-8">
+        {customer && <section className="grid gap-6 panel p-5 sm:p-6">
           <div className="flex justify-between gap-3">
             <h2 className="text-balance font-serif text-xl">{customer.summary.name}</h2>
             <Link className="shrink-0 rounded-lg bg-brand-tint px-3 py-2 text-sm font-medium text-brand"

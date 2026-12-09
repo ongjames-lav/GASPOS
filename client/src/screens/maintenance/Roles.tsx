@@ -75,7 +75,7 @@ export function Roles() {
 
       {data.data && selected && (
         <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[250px_minmax(0,1fr)]">
-          <div className="flex flex-col gap-2 rounded-[20px] bg-white p-4 shadow-tile">
+          <div className="flex flex-col gap-2 rounded-2xl bg-white p-4 shadow-tile">
             {roles.map((role) => {
               const active = role.id === selected.id;
               return (
@@ -164,7 +164,7 @@ function RoleDetail({
   };
 
   return (
-    <div className="flex flex-col gap-6 rounded-[20px] bg-white p-5 shadow-tile sm:p-8">
+    <div className="flex flex-col gap-6 panel p-5 sm:p-6">
       <div className="flex items-end justify-between gap-3">
         {role.isSystem ? (
           <div>
@@ -266,7 +266,7 @@ function NewRole({ roles, onCancel, onCreated }: { roles: RoleInfo[]; onCancel: 
   };
 
   return (
-    <div className="flex flex-col gap-6 rounded-[20px] bg-white p-5 shadow-tile sm:p-8">
+    <div className="flex flex-col gap-6 panel p-5 sm:p-6">
       <h2 className="font-serif text-[20px] text-on-surface">Add a role</h2>
       {error && <Banner icon="error">{error}</Banner>}
       <Field label="Role name">

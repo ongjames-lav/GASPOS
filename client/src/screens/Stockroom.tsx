@@ -101,7 +101,7 @@ export function Stockroom() {
 
 function OrderCard({ order, onPick }: { order: StockroomOrder; onPick: (line: StockroomLine) => void }) {
   return (
-    <article className="flex flex-col gap-3 rounded-[18px] bg-white p-5 shadow-tile">
+    <article className="flex flex-col gap-3 rounded-2xl bg-white p-5 shadow-tile">
       <header className="flex items-start justify-between gap-3">
         <div>
           <div className="font-serif text-[30px] leading-none text-on-surface">{order.number}</div>
@@ -109,7 +109,7 @@ function OrderCard({ order, onPick }: { order: StockroomOrder; onPick: (line: St
             {order.customer} • sent {relativeTime(order.sentAt)}
           </div>
         </div>
-        <span className={`rounded-full px-3 py-1 text-[12px] font-medium ${order.paid ? 'bg-brand-tint text-brand' : 'bg-surface-container text-on-surface-variant'}`}>
+        <span className={`rounded-lg px-3 py-1 text-[12px] font-medium ${order.paid ? 'bg-brand-tint text-brand' : 'bg-surface-container text-on-surface-variant'}`}>
           {order.paid ? 'Paid' : order.partPaid ? 'Part paid' : 'Not paid yet'}
         </span>
       </header>

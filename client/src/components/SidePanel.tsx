@@ -77,18 +77,18 @@ function SidePanel() {
   return (
     <aside
       aria-label="Pages"
-      className={`fixed inset-y-0 left-0 z-50 flex h-dvh w-[280px] max-w-[85vw] flex-shrink-0 flex-col gap-1 border-r border-outline-variant/30 bg-surface-container-lowest px-3 py-4 transition-transform print:hidden lg:sticky lg:top-0 lg:z-30 lg:max-w-none lg:translate-x-0 ${
+      className={`fixed inset-y-0 left-0 z-50 flex h-dvh w-[280px] max-w-[85vw] flex-shrink-0 flex-col gap-1 bg-sign px-3 py-4 text-sign-ink transition-transform print:hidden lg:sticky lg:top-0 lg:z-30 lg:max-w-none lg:translate-x-0 ${
         open ? 'translate-x-0' : '-translate-x-full'
-      } ${collapsed ? 'lg:w-[76px]' : 'lg:w-[216px]'}`}
+      } ${collapsed ? 'lg:w-[76px]' : 'lg:w-[232px]'}`}
     >
       <button
         type="button"
         onClick={() => navigate(stationHome(can))}
         aria-label={`${SYSTEM_NAME} home`}
-        className="mb-3 flex h-12 items-center justify-center overflow-hidden"
+        className="mb-3 flex h-12 items-center justify-center overflow-hidden border-b border-sign-line pb-3"
       >
-        {collapsed && <Icon name="local_gas_station" className="hidden text-[26px] text-brand lg:inline-block" />}
-        <span className={`font-[family-name:var(--font-brand)] text-[26px] leading-none tracking-tight text-on-surface ${label}`}>{SYSTEM_NAME}</span>
+        {collapsed && <Icon name="local_gas_station" className="hidden text-[26px] text-sign-ink lg:inline-block" />}
+        <span className={`font-[family-name:var(--font-brand)] text-[24px] font-extrabold leading-none tracking-wide text-sign-ink ${label}`}>{SYSTEM_NAME}</span>
       </button>
 
       {(() => {
@@ -100,8 +100,8 @@ function SidePanel() {
             key={entry.section}
             to={entry.to}
             title={entry.label}
-            className={`flex h-11 items-center gap-3 rounded-xl px-3 text-[14px] transition-colors pointer-coarse:h-12 ${
-              here(entry.to) ? 'bg-brand-tint font-semibold text-brand' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface'
+            className={`flex h-11 items-center gap-3 rounded-xl px-3 text-[15px] transition-colors pointer-coarse:h-12 ${
+              here(entry.to) ? 'bg-sign-ink font-bold text-sign' : 'font-medium text-sign-muted hover:bg-sign-high hover:text-sign-ink'
             }`}
           >
             <Icon name={entry.icon} className="flex-shrink-0 text-[22px]" filled={here(entry.to)} />
@@ -114,7 +114,7 @@ function SidePanel() {
             {custom
               ? all.filter((e) => !prefs.hidden.includes(e.section)).map(item)
               : groups.map((group, index) => (
-                  <div key={index} className={`flex flex-col gap-1 ${index > 0 ? 'mt-2 border-t border-outline-variant/30 pt-3' : ''}`}>
+                  <div key={index} className={`flex flex-col gap-1 ${index > 0 ? 'mt-2 border-t border-sign-line pt-3' : ''}`}>
                     {group.map(item)}
                   </div>
                 ))}
@@ -125,8 +125,8 @@ function SidePanel() {
       <NavLink
         to="/settings"
         title="Settings"
-        className={`flex h-11 items-center gap-3 rounded-xl px-3 text-[14px] transition-colors pointer-coarse:h-12 ${
-          here('/settings') ? 'bg-brand-tint font-semibold text-brand' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface'
+        className={`flex h-11 items-center gap-3 rounded-xl px-3 text-[15px] transition-colors pointer-coarse:h-12 ${
+          here('/settings') ? 'bg-sign-ink font-bold text-sign' : 'font-medium text-sign-muted hover:bg-sign-high hover:text-sign-ink'
         }`}
       >
         <Icon name="settings" className="flex-shrink-0 text-[22px]" filled={here('/settings')} />
@@ -137,7 +137,7 @@ function SidePanel() {
         type="button"
         onClick={toggle}
         aria-label={collapsed ? 'Expand the side panel' : 'Collapse the side panel'}
-        className="hidden h-11 items-center gap-3 rounded-xl px-3 text-[13px] text-outline hover:bg-surface-container-low hover:text-on-surface lg:flex"
+        className="hidden h-11 items-center gap-3 rounded-xl px-3 text-[13px] font-medium text-sign-muted hover:bg-sign-high hover:text-sign-ink lg:flex"
       >
         <Icon name={collapsed ? 'keyboard_double_arrow_right' : 'keyboard_double_arrow_left'} className="flex-shrink-0 text-[20px]" />
         {!collapsed && <span>Collapse</span>}

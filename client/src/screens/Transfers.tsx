@@ -59,7 +59,7 @@ export function Transfers() {
   return (
     <div className="flex min-h-full flex-col bg-surface">
       <AppHeader />
-      <main className="mx-auto flex w-full max-w-[1180px] flex-1 flex-col gap-4 px-6 py-5">
+      <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-4 px-6 py-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="font-serif text-[24px] text-on-surface">Stock transfers</h1>
@@ -81,7 +81,7 @@ export function Transfers() {
                 type="button"
                 aria-pressed={box === b.value}
                 onClick={() => setBox(b.value)}
-                className={`h-10 rounded-full px-4 text-[13px] ${box === b.value ? 'bg-brand-tint font-semibold text-brand' : 'bg-white text-on-surface-variant hover:bg-surface-container-low'}`}
+                className={`h-10 rounded-lg px-4 text-[13px] ${box === b.value ? 'bg-brand-tint font-semibold text-brand' : 'bg-white text-on-surface-variant hover:bg-surface-container-low'}`}
               >
                 {b.label}
               </button>
@@ -121,7 +121,7 @@ export function Transfers() {
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-2">
                   <span className="font-serif text-[18px] text-on-surface">{t.number}</span>
-                  <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${STATUS[t.status].tone}`}>{STATUS[t.status].label}</span>
+                  <span className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${STATUS[t.status].tone}`}>{STATUS[t.status].label}</span>
                 </span>
                 <span className="mt-0.5 block truncate text-[13px] text-on-surface-variant">
                   {t.from} → {t.to} • {t.units} unit{t.units === 1 ? '' : 's'} • {dayAndTime(t.sentAt ?? t.createdAt)}

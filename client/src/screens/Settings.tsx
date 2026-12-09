@@ -84,7 +84,7 @@ function StationShiftCard() {
     finally { setBusy(false); }
   };
 
-  const inputClass = 'w-full rounded-xl border border-outline-variant bg-white px-3 py-2 text-sm tabular-nums';
+  const inputClass = 'field-control min-h-11 w-full py-2 tabular-nums';
   const outstanding = current?.outstandingFuel ?? [];
 
   return <Card>

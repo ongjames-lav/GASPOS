@@ -39,7 +39,7 @@ export function Sessions() {
       {list.loading && !list.data && <Spinner label="Loading who is signed in" />}
       {list.data && rows.length === 0 && <EmptyState icon="badge" title="Nobody is signed in" hint="People appear here as they sign in, and leave when they sign out or close the tablet." />}
       {rows.length > 0 && (
-        <section className="flex flex-col gap-2 rounded-[18px] bg-white p-4 shadow-tile">
+        <section className="flex flex-col gap-2 rounded-2xl bg-white p-4 shadow-tile">
           <p className="text-[13px] text-outline">
             {rows.length} {rows.length === 1 ? 'person' : 'people'} signed in. Sign-ins and sign-outs are in the audit trail under Sign-ins.
           </p>

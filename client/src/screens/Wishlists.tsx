@@ -37,7 +37,7 @@ export function Wishlists() {
         {lists.data?.length === 0 && <EmptyState icon="favorite" title="No unclaimed wishlists" hint="Lists clients save on the tablet appear here." />}
 
         {lists.data?.map((list) => (
-          <article key={list.id} className="flex flex-col gap-3 rounded-[18px] bg-white p-4 shadow-tile">
+          <article key={list.id} className="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-tile">
             <div className="flex items-center justify-between gap-3">
               <div className="flex flex-col">
                 <span className="text-[15px] font-semibold text-on-surface">

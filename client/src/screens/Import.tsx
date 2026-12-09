@@ -73,7 +73,7 @@ export function Import() {
           </Banner>
         ) : (
           <>
-            <label className="flex min-h-[120px] cursor-pointer flex-col items-center justify-center gap-2 rounded-[18px] border-2 border-dashed border-outline-variant bg-white p-6 text-center">
+            <label className="flex min-h-[120px] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-outline-variant bg-white p-6 text-center">
               <Icon name="upload_file" className="text-[32px] text-brand" />
               <span className="text-[15px] font-semibold text-on-surface">Choose a CSV file</span>
               <span className="text-[12px] text-outline">Products, stock or zones — the first line says which</span>
@@ -102,7 +102,7 @@ export function Import() {
             )}
 
             {result && (
-              <section className="rounded-[18px] bg-white p-5 shadow-tile">
+              <section className="rounded-2xl bg-white p-5 shadow-tile">
                 <h2 className="text-[12px] font-semibold text-outline">
                   {result.file} — {result.data.kind}
                 </h2>
@@ -123,7 +123,7 @@ export function Import() {
                 )}
                 {result.data.skipped.length > 0 && (
                   <table className="mt-3 w-full text-left text-[13px]">
-                    <thead className="text-[11px] text-outline">
+                    <thead className="text-xs text-outline">
                       <tr>
                         <th className="w-20 py-1">Row</th>
                         <th className="py-1">Why it was skipped</th>
@@ -148,7 +148,7 @@ export function Import() {
               </section>
             )}
 
-            <section className="rounded-[18px] bg-white p-5 shadow-tile">
+            <section className="rounded-2xl bg-white p-5 shadow-tile">
               <h2 className="text-[12px] font-semibold text-outline">File formats</h2>
               <ul className="mt-2 space-y-3">
                 {FORMATS.map((format) => (
@@ -164,7 +164,7 @@ export function Import() {
                         Template
                       </button>
                     </div>
-                    <code className="block overflow-x-auto rounded-lg bg-surface-container-low p-2 text-[11px] whitespace-pre">
+                    <code className="block overflow-x-auto rounded-lg bg-surface-container-low p-2 text-xs whitespace-pre">
                       {format.header}
                     </code>
                     <div className="mt-1 text-[12px] text-outline">{format.note}</div>

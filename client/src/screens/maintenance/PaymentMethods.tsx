@@ -73,7 +73,7 @@ function Form({ initial }: { initial: TenderSetup[] }) {
                   maxLength={40}
                   placeholder="Name, e.g. Bank transfer"
                   aria-label="Payment method name"
-                  className="mr-3 h-12 min-w-0 rounded-xl border border-outline-variant bg-white px-3 text-[15px] font-medium text-on-surface outline-none focus:border-brand"
+                  className="mr-3 h-12 min-w-0 field-control"
                 />
               ) : (
                 <span className="flex h-12 items-center font-medium">{r.method}</span>

@@ -198,7 +198,7 @@ export function ProductSheet({ sku, onClose }: { sku: string; onClose: () => voi
                 {!client && cartError && <Banner icon="error">{cartError}</Banner>}
 
                 <div className="flex items-center gap-3">
-                  <div className="flex h-[64px] items-center gap-2 rounded-[14px] border border-surface-container-highest bg-surface-container-low px-2">
+                  <div className="flex h-[64px] items-center gap-2 rounded-xl border border-surface-container-highest bg-surface-container-low px-2">
                     <QuantityStepper value={quantity} onChange={setQuantity} />
                   </div>
 
@@ -207,7 +207,7 @@ export function ProductSheet({ sku, onClose }: { sku: string; onClose: () => voi
                     ref={addButton}
                     onClick={() => void handleAdd()}
                     disabled={busy && !client}
-                    className="flex h-[64px] flex-1 items-center justify-center gap-3 rounded-[14px] bg-brand px-6 text-[18px] font-semibold text-white shadow-action transition-all hover:bg-brand-dark active:scale-[0.99] disabled:opacity-60"
+                    className="flex h-[64px] flex-1 items-center justify-center gap-3 rounded-xl bg-brand px-6 text-[18px] font-semibold text-white shadow-action transition-all hover:bg-brand-dark active:scale-[0.99] disabled:opacity-60"
                   >
                     {added ? (
                       <span className="animate-pop-in flex items-center gap-3">
@@ -253,7 +253,7 @@ export function ProductSheet({ sku, onClose }: { sku: string; onClose: () => voi
                   </div>
                 )}
 
-                <p className="text-[11px] text-outline">
+                <p className="text-xs text-outline">
                   {formatMoney(product.price)}{product.unit && product.unit !== 'pc' ? ` / ${product.unit}` : ''} {settings.pricesIncludeTax ? `${settings.taxLabel} inclusive` : `excl. ${settings.taxLabel}`}
                 </p>
               </div>

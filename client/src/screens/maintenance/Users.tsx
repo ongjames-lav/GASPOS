@@ -87,7 +87,7 @@ export function Users() {
       {list.data?.map((member) => {
         const isMe = member.id === associate?.id;
         return (
-          <div key={member.id} className={`flex items-center gap-4 rounded-[20px] bg-white p-5 shadow-tile sm:p-6 ${member.isActive ? '' : 'opacity-60'}`}>
+          <div key={member.id} className={`flex items-center gap-4 rounded-2xl bg-white p-5 shadow-tile sm:p-6 ${member.isActive ? '' : 'opacity-60'}`}>
             <div className="min-w-0 flex-1">
               <div className="truncate text-[15px] font-semibold text-on-surface">
                 {member.name}

@@ -37,7 +37,7 @@ function disposeAll(group: THREE.Object3D) {
   group.clear();
 }
 
-const brand = () => getComputedStyle(document.documentElement).getPropertyValue('--color-brand').trim() || '#0F6B3A';
+const brand = () => getComputedStyle(document.documentElement).getPropertyValue('--color-brand').trim() || '#0A6B45';
 
 /**
  * The room in 3D: drag to look around, pinch or scroll to zoom. The piece with `litZoneId` is lit and `pin` drops a marker.
@@ -181,5 +181,5 @@ export function Room3D({ plan, litZoneId, pin }: { plan: FloorPlan; litZoneId: n
   }, [plan, litZoneId, pin, room.width, room.height]);
 
   if (failed) return <FloorMap plan={{ ...plan, ...room }} zoneId={litZoneId} pin={pin} />;
-  return <div ref={host} className="h-full min-h-[320px] w-full overflow-hidden rounded-[18px] bg-surface-container" role="img" aria-label="The stock room in 3D" />;
+  return <div ref={host} className="h-full min-h-[320px] w-full overflow-hidden rounded-2xl bg-surface-container" role="img" aria-label="The stock room in 3D" />;
 }

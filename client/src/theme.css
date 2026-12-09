@@ -6,22 +6,25 @@
 @custom-variant pos-short (@media (min-width: 1024px) and (max-height: 820px));
 
 /*
- * Warm Architectural Luminaire — tokens lifted from warm_architectural_luminaire/DESIGN.md
- * and the catalogue mockups.
- *
- * The mockups disagreed in places: DESIGN.md uses a #F6F5F1 canvas and Inter, the
- * catalogue screens use the #fcf8fb surface family, and the sign-in screen alone used
- * Plus Jakarta Sans. This is the single normalised set: the surface palette (which ten
- * of the twelve files already use), Inter for everything operational, Playfair for
- * display, and one brand green.
+ * Highway guide-sign tokens. `sign` is the committed shell (rail and header), `brand` is the
+ * same green as an action colour on the light work surface, and the neutral ramp carries the
+ * rest. The business can recolour the shell (Maintenance -> System design) and change the
+ * heading and interface fonts (Maintenance -> Typography); state/settings.tsx writes those
+ * onto :root at runtime, so everything below must read these variables, never fixed values.
  */
 @theme {
-  /* Brand — deep architectural forest green, reserved for forward movement */
-  --color-brand: #0f6b3a;
-  --color-brand-dark: #005129;
-  --color-brand-hover: #0c582f;
-  --color-brand-tint: #eaf4ee;
-  --color-brand-ink: #95e9ab;
+  /* Brand — highway guide-sign green. `sign` is the committed shell (rail and header);
+     `brand` is the same green as an action colour on the light work surface. */
+  --color-brand: #0a6b45;
+  --color-brand-dark: #064d31;
+  --color-brand-hover: #08583a;
+  --color-brand-tint: #e6f2ec;
+  --color-brand-ink: #9fe3bd;
+  --color-sign: #0a4f36;
+  --color-sign-high: #0d6045;
+  --color-sign-line: rgb(255 255 255 / 0.28);
+  --color-sign-ink: #ffffff;
+  --color-sign-muted: #bfdccd;
 
   /* Surfaces */
   --color-surface: #f6f6f5;
@@ -38,28 +41,34 @@
   --color-outline-variant: #c8cacc;
 
   /* Functional semantics */
-  --color-amber-warn: #d97706;
-  --color-amber-tint: #fff4e5;
+  --color-amber-warn: #c98a00;
+  --color-amber-tint: #fff3bf;
+  --color-signal: #f5c400;
+  --color-amber-ink: #8a4b00;
   --color-error: #ba1a1a;
   --color-error-container: #ffdad6;
   --color-on-error-container: #93000a;
 
   /* Typography */
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-serif: 'Playfair Display', Georgia, serif;
-  /* The POINT7VEN wordmark keeps its serif even when headings are set to a sans family. */
-  --font-brand: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Overpass', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: 'Overpass', ui-sans-serif, system-ui, sans-serif;
+  /* The POINT7VEN wordmark is set like a road-sign legend, whatever the heading font setting. */
+  --font-brand: 'Overpass', ui-sans-serif, system-ui, sans-serif;
 
-  /* Shapes */
-  --radius-control: 14px;
-  --radius-card: 18px;
-  --radius-sheet: 24px;
+  /* Shapes — sign panels: squarer than a consumer app. Utilities (rounded-xl and up) follow these. */
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+  --radius-3xl: 12px;
+  --radius-control: 8px;
+  --radius-card: 10px;
+  --radius-sheet: 12px;
 
   /* Elevation — ultra-diffused, never harsh */
   --shadow-tile: 0 8px 30px rgba(0, 0, 0, 0.04);
   --shadow-tile-lift: 0 16px 40px rgba(0, 0, 0, 0.07);
   --shadow-sheet: 0 20px 40px rgba(28, 28, 30, 0.08);
-  --shadow-action: 0 8px 20px rgba(15, 107, 58, 0.25);
+  --shadow-action: 0 6px 16px rgba(10, 79, 54, 0.22);
 }
 
 @layer base {
@@ -92,6 +101,26 @@
     user-select: none;
   }
 
+  /* Headings are the sign legend: heavy and plain. */
+  h1,
+  h2 {
+    font-weight: 700;
+  }
+
+  h3 {
+    font-weight: 600;
+  }
+
+  /* A label that wraps a field stacks its caption above it, the same everywhere. */
+  label:has(> input:not([type='checkbox'], [type='radio'], [type='file'], [type='range']), > select, > textarea) {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-on-surface-variant);
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-brand);
     outline-offset: 2px;
@@ -117,6 +146,41 @@
     -webkit-font-smoothing: antialiased;
     font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
   }
+}
+
+/* One text field for the whole app: inputs, selects and text areas share border, radius, focus and disabled states. */
+@utility field-control {
+  border: 1px solid #9aa0a4;
+  border-radius: var(--radius-xl);
+  background-color: #fff;
+  padding-inline: 12px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--color-on-surface);
+  outline: none;
+  transition: border-color 150ms, box-shadow 150ms;
+  &:hover:not(:disabled) {
+    border-color: var(--color-outline);
+  }
+  &:focus {
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand) 22%, transparent);
+  }
+  &:disabled {
+    background-color: var(--color-surface-container-low);
+    color: var(--color-outline);
+  }
+  &::placeholder {
+    color: var(--color-outline);
+  }
+}
+
+/* One content box: a white panel with a hairline and a whisper of shadow. Padding is set where it is used. */
+@utility panel {
+  border-radius: var(--radius-2xl);
+  background-color: #fff;
+  border: 1px solid color-mix(in srgb, var(--color-outline-variant) 60%, transparent);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
 }
 
 /* Financial figures use lining tabular numerals so columns line up. */

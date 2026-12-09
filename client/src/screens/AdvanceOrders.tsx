@@ -96,12 +96,12 @@ export function AdvanceOrders() {
 
         <div className="flex flex-col gap-3">
           {shown.map((order) => (
-            <article key={order.number} className="flex flex-col gap-3 rounded-[18px] bg-white p-5 shadow-tile">
+            <article key={order.number} className="flex flex-col gap-3 rounded-2xl bg-white p-5 shadow-tile">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-3">
                     <span className="font-serif text-[22px] leading-none text-on-surface">{order.number}</span>
-                    <span className={`rounded-full px-3 py-1 text-[12px] font-medium ${order.status === 'Ready: balance due' ? 'bg-brand-tint text-brand' : 'bg-surface-container text-on-surface-variant'}`}>
+                    <span className={`rounded-lg px-3 py-1 text-[12px] font-medium ${order.status === 'Ready: balance due' ? 'bg-brand-tint text-brand' : 'bg-surface-container text-on-surface-variant'}`}>
                       {order.status}
                     </span>
                   </div>

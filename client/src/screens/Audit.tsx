@@ -41,7 +41,7 @@ export function Audit() {
     <div className="flex min-h-full flex-col bg-surface">
       <AppHeader />
 
-      <main className="flex flex-1 flex-col gap-4 px-6 py-5">
+      <main className="mx-auto w-full max-w-[1280px] flex flex-1 flex-col gap-4 px-6 py-5">
         <div>
           <h1 className="font-serif text-[24px] text-on-surface">Audit log</h1>
           <p className="text-[13px] text-outline">

@@ -14,7 +14,7 @@ export function flyToList(from: Element | null) {
     left: `${a.left + a.width / 2 - 14}px`,
     top: `${a.top + a.height / 2 - 14}px`,
     fontSize: '28px',
-    color: 'var(--color-brand, #0F6B3A)',
+    color: 'var(--color-brand, #0A6B45)',
     fontVariationSettings: "'FILL' 1",
     pointerEvents: 'none',
     zIndex: '9999',

@@ -8,8 +8,8 @@ import type { FuelGrade, FuelPosition, FuelUnit } from '../../fuelTypes';
 import { useAsync } from '../../hooks';
 import { useSettings } from '../../state/settings';
 
-const input = 'w-full rounded-xl border border-outline-variant bg-white px-3 py-2 text-sm';
-const panel = 'flex flex-col gap-6 rounded-[20px] bg-white p-5 shadow-tile sm:p-8';
+const input = 'field-control min-h-11 w-full py-2';
+const panel = 'flex flex-col gap-6 panel p-5 sm:p-6';
 const primary = 'rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white disabled:opacity-50';
 const secondary = 'rounded-xl bg-brand-tint px-3 py-2 text-sm font-medium text-brand';
 

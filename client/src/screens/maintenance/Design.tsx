@@ -7,7 +7,7 @@ import { logoSrc } from '../../paths';
 import { useSettings } from '../../state/settings';
 import type { Settings as BusinessSettings } from '../../types';
 
-const BRAND_PRESETS = ['#0F6B3A', '#0F766E', '#1E3A8A', '#4338CA', '#6D28D9', '#B91C1C', '#C2410C', '#A16207', '#1F2937'];
+const BRAND_PRESETS = ['#0A6B45', '#0F766E', '#1E3A8A', '#4338CA', '#6D28D9', '#B91C1C', '#C2410C', '#A16207', '#1F2937'];
 
 /** Upload or remove the logo; it is saved at once, separately from the Save button. */
 function LogoField({ logoUrl, onChange }: { logoUrl: string; onChange: (settings: BusinessSettings) => void }) {

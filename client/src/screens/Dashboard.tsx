@@ -4,10 +4,10 @@ import { AppHeader } from '../components/AppHeader';
 import { Banner, Icon, Spinner } from '../components/ui';
 import { clockTime, formatMoney } from '../format';
 import { useAsync } from '../hooks';
-import { GradeDot, LowFuelAlert, ShareBar, TankGauge, gradeColor } from '../components/FuelVisuals';
+import { GradeTab, LowFuelAlert, ShareBar, TankGauge, gradeColor } from '../components/FuelVisuals';
 import { useAuth } from '../state/auth';
 
-const panel = 'rounded-[20px] border border-outline-variant/40 bg-white p-5 shadow-sm sm:p-7';
+const panel = 'panel p-5 sm:p-6';
 const action = 'flex min-h-11 items-center gap-2 rounded-xl bg-surface-container-low px-3 py-2 text-sm font-medium text-on-surface hover:text-brand';
 
 export function Dashboard() {
@@ -18,7 +18,7 @@ export function Dashboard() {
 
   return <div className="min-h-full bg-surface">
     <AppHeader />
-    <main className="mx-auto grid w-full max-w-[1180px] gap-4 px-4 py-5 sm:px-6">
+    <main className="mx-auto grid w-full max-w-[1280px] gap-4 px-4 py-5 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-balance font-serif text-[26px] leading-none text-on-surface">Station overview</h1>
@@ -63,7 +63,7 @@ export function Dashboard() {
               {data.fuelByGrade.length ? <ul className="grid gap-4">
                 {data.fuelByGrade.map((row) => <li key={row.grade}>
                   <div className="mb-1.5 flex items-baseline justify-between gap-3">
-                    <span className="flex items-center gap-2 font-medium"><GradeDot name={row.grade} />{row.grade}</span>
+                    <GradeTab name={row.grade} />
                     <span className="tnum text-sm text-on-surface-variant">{row.liters.toFixed(3)} L · {formatMoney(row.amount)}</span>
                   </div>
                   <ShareBar value={row.liters} max={Math.max(...data.fuelByGrade.map((g) => g.liters))} color={gradeColor(row.grade)}

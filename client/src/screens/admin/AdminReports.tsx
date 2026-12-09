@@ -100,7 +100,7 @@ export function AdminReports() {
 
   return (
     <AdminPage title="Reports across branches" pickBusiness pickBranch="reports.allbranches" allBranches allLabel="All businesses">
-      <div className="flex flex-wrap items-end gap-3 rounded-[18px] bg-white p-4 shadow-tile">
+      <div className="flex flex-wrap items-end gap-3 rounded-2xl bg-white p-4 shadow-tile">
         <div className="flex w-full flex-wrap gap-2">
           {presets(today).map((p) => {
             const on = p.from === from && p.to === to;
@@ -110,7 +110,7 @@ export function AdminReports() {
                 type="button"
                 aria-pressed={on}
                 onClick={() => period({ from: p.from, to: p.to })}
-                className={`h-10 rounded-full px-4 text-[13px] font-medium ${on ? 'bg-brand text-white' : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container'}`}
+                className={`h-10 rounded-lg px-4 text-[13px] font-medium ${on ? 'bg-brand text-white' : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container'}`}
               >
                 {p.label}
               </button>
@@ -170,7 +170,7 @@ export function AdminReports() {
             <Compare rows={everyone.data.branches} picked={picked} onPick={setPicked} />
           )}
 
-          <section className="flex flex-col gap-2 rounded-[18px] bg-white p-5 shadow-tile">
+          <section className="flex flex-col gap-2 rounded-2xl bg-white p-5 shadow-tile">
             <h2 className="flex items-center gap-2 font-serif text-[18px] text-on-surface">
               <Icon name="table_chart" className="text-[20px] text-outline" />
               The figures by branch
@@ -229,7 +229,7 @@ function Compare({ rows, picked, onPick }: { rows: Overview['branches']; picked:
   const toggle = (name: string) => onPick(picked.includes(name) ? picked.filter((n) => n !== name) : [...picked, name]);
   const template = { gridTemplateColumns: `minmax(0,1.2fr) repeat(${shown.length}, minmax(0,1fr))` };
   return (
-    <section className="flex flex-col gap-3 rounded-[18px] bg-white p-5 shadow-tile">
+    <section className="flex flex-col gap-3 rounded-2xl bg-white p-5 shadow-tile">
       <h2 className="flex items-center gap-2 font-serif text-[18px] text-on-surface">
         <Icon name="compare_arrows" className="text-[20px] text-outline" />
         Compare branches
@@ -241,7 +241,7 @@ function Compare({ rows, picked, onPick }: { rows: Overview['branches']; picked:
             type="button"
             aria-pressed={picked.includes(r.name)}
             onClick={() => toggle(r.name)}
-            className={`h-11 rounded-full px-4 text-[13px] font-medium ${picked.includes(r.name) ? 'bg-brand text-white' : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container'}`}
+            className={`h-11 rounded-lg px-4 text-[13px] font-medium ${picked.includes(r.name) ? 'bg-brand text-white' : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container'}`}
           >
             {r.name}
           </button>

@@ -48,8 +48,8 @@ export function MaintenancePage({ title, actions, children }: { title: string; a
   return (
     <div className="flex min-h-full flex-col bg-surface">
       <AppHeader />
-      <main className="mx-auto grid w-full max-w-[1180px] flex-1 grid-cols-1 items-start gap-4 px-6 py-5 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-6">
-        <CollapsibleNav label={title} ariaLabel="Maintenance" className="flex-col gap-2 rounded-[20px] bg-white p-4 shadow-tile lg:sticky lg:top-[92px]">
+      <main className="mx-auto grid w-full max-w-[1280px] flex-1 grid-cols-1 items-start gap-4 px-6 py-5 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-6">
+        <CollapsibleNav label={title} ariaLabel="Maintenance" className="flex-col gap-2 rounded-2xl bg-white p-4 shadow-tile lg:sticky lg:top-[80px]">
           {SECTIONS.filter((section) => can(section.permission)).map((section) => (
             <NavLink
               key={section.key}

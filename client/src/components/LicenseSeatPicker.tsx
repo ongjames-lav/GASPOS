@@ -24,7 +24,7 @@ export function LicenseSummary({ license }: { license: StaffLicense }) {
         <p className="text-[16px] font-semibold text-on-surface">{license.seatCode ?? 'No seat assigned'}</p>
         {license.expiresAt && <p className="text-[13px] text-on-surface-variant">Expires {day(license.expiresAt)}</p>}
       </div>
-      <span className={`rounded-full px-3 py-1 text-[12px] font-semibold ${tone}`}>{license.status}</span>
+      <span className={`rounded-lg px-3 py-1 text-[12px] font-semibold ${tone}`}>{license.status}</span>
     </div>
   );
 }

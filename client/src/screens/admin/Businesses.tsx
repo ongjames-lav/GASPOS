@@ -95,14 +95,14 @@ export function Businesses() {
       {loaded.loading && !loaded.data && <Spinner label="Loading the businesses" />}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2 2xl:grid-cols-3">
         {loaded.data?.map((t) => (
-          <article key={t.code} className={`flex flex-col gap-3 rounded-[20px] bg-white p-5 shadow-tile ${t.isActive ? '' : 'opacity-70'}`}>
+          <article key={t.code} className={`flex flex-col gap-3 rounded-2xl bg-white p-5 shadow-tile ${t.isActive ? '' : 'opacity-70'}`}>
             <div className="flex items-start gap-3">
               <span className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl bg-brand-tint font-serif text-[18px] font-bold uppercase text-brand">{t.code.slice(0, 3)}</span>
               <div className="min-w-0 flex-1">
                 <h2 className="font-serif text-[19px] leading-tight text-on-surface [overflow-wrap:anywhere]">{t.businessName ?? t.name}</h2>
                 <p className="text-[13px] text-outline [overflow-wrap:anywhere]">{t.host}</p>
               </div>
-              <span className={`flex-shrink-0 rounded-full px-3 py-1 text-[12px] font-semibold ${t.isHq ? 'bg-surface-container text-on-surface-variant' : t.isActive ? 'bg-brand-tint text-brand' : 'bg-surface-container text-outline'}`}>
+              <span className={`flex-shrink-0 rounded-lg px-3 py-1 text-[12px] font-semibold ${t.isHq ? 'bg-surface-container text-on-surface-variant' : t.isActive ? 'bg-brand-tint text-brand' : 'bg-surface-container text-outline'}`}>
                 {t.isHq ? 'Head office' : t.isActive ? 'Open' : 'Closed'}
               </span>
             </div>

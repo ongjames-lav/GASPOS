@@ -119,7 +119,7 @@ export function PaymentDialog({
       submit();
     }
   };
-  const detail = 'h-12 min-w-0 rounded-xl border border-outline-variant bg-white px-3 text-[15px] text-on-surface outline-none focus:border-brand';
+  const detail = 'field-control h-12 min-w-0';
 
   const edit = (next: string) => {
     setValue(clean(next));

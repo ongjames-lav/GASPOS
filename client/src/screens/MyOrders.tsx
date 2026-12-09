@@ -101,7 +101,7 @@ export function MyOrders() {
     <div className="flex min-h-full flex-col bg-surface">
       <AppHeader />
 
-      <main className="flex flex-1 flex-col gap-4 px-6 py-5">
+      <main className="mx-auto w-full max-w-[1280px] flex flex-1 flex-col gap-4 px-6 py-5">
         <div className="flex items-end justify-between">
           <div>
             <h1 className="font-serif text-[24px] text-on-surface">My orders</h1>
@@ -150,7 +150,7 @@ export function MyOrders() {
                     <PickBadge pick={order.pick} />
                   </div>
                   <div className="mt-0.5 truncate text-[13px] text-on-surface-variant">{order.customer.name}</div>
-                  <div className="text-[11px] text-outline">
+                  <div className="text-xs text-outline">
                     {relativeTime(order.createdAt)} • {order.itemCount} item{order.itemCount === 1 ? '' : 's'}
                   </div>
                 </div>
@@ -160,7 +160,7 @@ export function MyOrders() {
             ))}
           </div>
 
-          <div className="flex flex-col gap-3 overflow-y-auto rounded-[18px] bg-white p-5 shadow-tile lg:col-span-5">
+          <div className="flex flex-col gap-3 overflow-y-auto rounded-2xl bg-white p-5 shadow-tile lg:col-span-5">
             {!current && !loading && <EmptyState icon="receipt_long" title="Select an order" />}
 
             {current && (
@@ -179,7 +179,7 @@ export function MyOrders() {
                 </div>
 
                 <div className="rounded-xl bg-surface-container-low p-3">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-outline">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-outline">
                     <Icon name="badge" className="text-[14px]" />
                     Client reference
                   </div>
@@ -195,7 +195,7 @@ export function MyOrders() {
                 {detail.loading && <Spinner label="Loading fixtures" />}
                 {detail.data && detail.data.lines.length > 0 && (
                   <div className="flex flex-col gap-1.5">
-                    <span className="text-[11px] font-semibold text-outline">
+                    <span className="text-xs font-semibold text-outline">
                       Configured fixtures ({detail.data.lines.length})
                     </span>
                     {detail.data.lines.map((line) => (
@@ -205,7 +205,7 @@ export function MyOrders() {
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="truncate text-[12px] font-medium text-on-surface">{line.name}</div>
-                          <div className="truncate text-[11px] text-outline">
+                          <div className="truncate text-xs text-outline">
                             Qty {line.quantity} • {line.details}
                           </div>
                         </div>

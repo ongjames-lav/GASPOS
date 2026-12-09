@@ -15,7 +15,7 @@ export function PickBadge({ pick }: { pick: PickProgress | null | undefined }) {
   const ready = pick.picked >= pick.total && pick.waiting === 0;
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+      className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold ${
         ready ? 'bg-brand text-white' : 'bg-brand-tint text-brand'
       }`}
     >

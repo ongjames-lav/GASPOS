@@ -8,8 +8,8 @@ import { useAsync } from '../../hooks';
 import { randomId } from '../../paths';
 import { useAuth } from '../../state/auth';
 
-const input = 'w-full rounded-xl border border-outline-variant bg-white px-3 py-2 text-sm';
-const panel = 'flex flex-col gap-5 rounded-[20px] bg-white p-5 shadow-tile sm:p-8';
+const input = 'field-control min-h-11 w-full py-2';
+const panel = 'flex flex-col gap-5 panel p-5 sm:p-6';
 const primary = 'rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50';
 const secondary = 'rounded-xl bg-brand-tint px-3 py-2 text-sm font-medium text-brand disabled:opacity-50';
 const blankTank = (): { id?: number; code: string; name: string; gradeId: number; capacityLiters: number; varianceToleranceLiters: number; active: boolean } =>
@@ -155,10 +155,10 @@ export function FuelOperations() {
         </section>
         <section className={panel}>
           <div><h2 className="font-semibold">Supplier receiving</h2><p className="mt-1 text-sm text-outline">Draft first; supervisor approval posts verified liters into the tank ledger.</p></div>
-          <form className="grid gap-3 sm:grid-cols-[1fr_1fr_auto]" onSubmit={addSupplier}>
+          <form className="grid gap-3 sm:grid-cols-2" onSubmit={addSupplier}>
             <label>Fuel supplier name<input className={input} required maxLength={160} value={supplier.name} onChange={(event) => setSupplier({ ...supplier, name: event.target.value })} /></label>
             <label>Supplier TIN<input className={input} maxLength={32} value={supplier.tin} onChange={(event) => setSupplier({ ...supplier, tin: event.target.value })} /></label>
-            <button className={`${secondary} self-end`} disabled={mutation.busy}>Save supplier</button>
+            <button className={`${secondary} justify-self-end sm:col-span-2`} disabled={mutation.busy}>Save supplier</button>
           </form>
           <div className="flex flex-wrap gap-2">{data.data?.suppliers.map((row) => <span key={row.id} className="rounded-full bg-surface-container-low px-3 py-1.5 text-sm">{row.name}{row.tin ? ` · TIN ${row.tin}` : ''}{row.active ? '' : ' · Inactive'}</span>)}</div>
           <form className="grid gap-3 sm:grid-cols-2" onSubmit={draftReceipt}>

@@ -239,7 +239,7 @@ export function Register() {
           </>}
         </section>
 
-        <aside className={`${pane === 'sale' ? 'flex' : 'hidden'} min-h-0 flex-col gap-5 rounded-[20px] bg-white p-5 shadow-tile sm:p-7 lg:col-span-5 lg:flex`}>
+        <aside className={`${pane === 'sale' ? 'flex' : 'hidden'} min-h-0 flex-col gap-5 rounded-2xl bg-white p-5 shadow-tile sm:p-7 lg:col-span-5 lg:flex`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="mr-auto text-balance font-serif text-xl">{order ? order.summary.number : 'Current sale'}</h2>
             {can('customers.use') && <button

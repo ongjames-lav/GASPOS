@@ -70,7 +70,7 @@ function NfcScan({ onClose, onCard }: { onClose: () => void; onCard: (serial: st
 
   return (
     <Overlay onClose={onClose} className="items-center justify-center">
-      <div role="dialog" aria-modal="true" aria-label="Tap a customer card" className="flex w-[360px] max-w-[calc(100%-1.5rem)] flex-col items-center gap-4 rounded-[20px] bg-white p-6 text-center shadow-sheet">
+      <div role="dialog" aria-modal="true" aria-label="Tap a customer card" className="flex w-[360px] max-w-[calc(100%-1.5rem)] flex-col items-center gap-4 rounded-2xl bg-white p-6 text-center shadow-sheet">
         <Icon name="contactless" className="text-[48px] text-brand" />
         <p className="text-[16px] text-on-surface">Hold the card to the back of the device</p>
         {message && (

@@ -88,7 +88,7 @@ export function SpecialPrices({ who, canEdit }: { who: Who; canEdit: boolean }) 
 }
 
 const chip = (active: boolean) =>
-  `h-10 flex-shrink-0 rounded-full px-4 text-[13px] transition-colors ${
+  `h-10 flex-shrink-0 rounded-lg px-4 text-[13px] transition-colors ${
     active ? 'bg-brand-tint font-semibold text-brand' : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container'
   }`;
 
@@ -151,7 +151,7 @@ function Adder({
                 setMode(m);
                 setChoice(NOTHING);
               }}
-              className={`h-9 rounded-full px-4 text-[13px] ${mode === m ? 'bg-white font-semibold text-on-surface shadow-sm' : 'text-on-surface-variant'}`}
+              className={`h-9 rounded-lg px-4 text-[13px] ${mode === m ? 'bg-white font-semibold text-on-surface shadow-sm' : 'text-on-surface-variant'}`}
             >
               {m === 'category' ? 'A category' : 'A product'}
             </button>
@@ -180,7 +180,7 @@ function Adder({
         </div>
       ) : (
         <>
-          <label className="flex h-11 items-center gap-2 rounded-xl border border-outline-variant bg-white px-3 focus-within:border-brand">
+          <label className="flex h-11 items-center gap-2 field-control">
             <Icon name="search" className="text-[18px] text-outline" />
             <input
               value={term}

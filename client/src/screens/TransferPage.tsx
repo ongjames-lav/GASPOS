@@ -16,7 +16,7 @@ interface DraftLine {
   quantity: number;
 }
 
-const fieldClass = 'h-12 rounded-xl border border-outline-variant bg-white px-3 text-[14px] text-on-surface outline-none focus:border-brand';
+const fieldClass = 'field-control h-12';
 
 /** /transfers/new builds a draft; /transfers/:id shows one, with the step its branch can take next. */
 export function TransferPage() {
@@ -94,7 +94,7 @@ function Detail({ id }: { id: number }) {
           <span className="font-semibold">{row.from}</span>
           <Icon name="arrow_forward" className="text-[18px] text-outline" />
           <span className="font-semibold">{row.to}</span>
-          <span className={`ml-auto rounded-full px-3 py-1 text-[12px] font-semibold ${STATUS[row.status].tone}`}>{STATUS[row.status].label}</span>
+          <span className={`ml-auto rounded-lg px-3 py-1 text-[12px] font-semibold ${STATUS[row.status].tone}`}>{STATUS[row.status].label}</span>
         </div>
 
         {row.status === 'Cancelled' ? (
@@ -387,7 +387,7 @@ function Builder() {
         ))}
 
         <div className="flex flex-col gap-2 border-t border-surface-container pt-3">
-          <label className="flex h-12 items-center gap-2 rounded-xl border border-outline-variant bg-white px-3 focus-within:border-brand">
+          <label className="flex h-12 items-center gap-2 field-control">
             <Icon name="search" className="text-[18px] text-outline" />
             <input value={term} onChange={(e) => setTerm(e.target.value)} placeholder="Find a product by name or SKU" aria-label="Find a product" className="min-w-0 flex-1 border-0 bg-transparent text-[14px] outline-none placeholder:text-outline" />
           </label>

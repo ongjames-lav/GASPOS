@@ -4,7 +4,7 @@ import { FloorMap } from '../components/FloorMap';
 import { Banner } from '../components/ui';
 import type { FloorPlan, StockRow } from '../types';
 
-const field = 'h-11 rounded-xl border border-outline-variant bg-white px-3 text-[14px] text-on-surface outline-none focus:border-brand';
+const field = 'field-control h-11';
 
 /** Where one stock row sits at this branch: a zone of the floor plan, the bay in words and a pin on the map. */
 export function ProductLocation({ productId, row, plan, onSaved }: { productId: number; row: StockRow; plan: FloorPlan; onSaved: (row: StockRow) => void }) {

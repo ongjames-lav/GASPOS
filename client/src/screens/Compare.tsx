@@ -93,7 +93,7 @@ export function Compare() {
         </div>
       </header>
 
-      <main className="flex-1 overflow-auto px-6 py-5">
+      <main className="mx-auto w-full max-w-[1280px] flex-1 overflow-auto px-6 py-5">
         {loading && <Spinner label="Building matrix" />}
         {error && <Banner icon="error">{error}</Banner>}
 
@@ -106,7 +106,7 @@ export function Compare() {
         )}
 
         {products && products.length > 0 && (
-          <div className="min-w-[720px] overflow-hidden rounded-[18px] bg-white shadow-tile">
+          <div className="min-w-[720px] overflow-hidden rounded-2xl bg-white shadow-tile">
             <div className="grid" style={{ gridTemplateColumns: `200px repeat(${products.length}, minmax(0, 1fr))` }}>
               <div className="border-b border-surface-container p-4" />
 
@@ -118,7 +118,7 @@ export function Compare() {
                   <div className="font-serif text-[16px] leading-tight text-on-surface">{product.name}</div>
                   <div className="mt-0.5 text-[12px] text-outline">{product.sku}</div>
                   <div className="tnum mt-1 text-[16px] font-bold text-on-surface">{formatMoneyShort(product.price)}</div>
-                  <div className="text-[11px] text-outline">{settings.pricesIncludeTax ? `${settings.taxLabel} incl.` : `excl. ${settings.taxLabel}`}</div>
+                  <div className="text-xs text-outline">{settings.pricesIncludeTax ? `${settings.taxLabel} incl.` : `excl. ${settings.taxLabel}`}</div>
                 </div>
               ))}
 

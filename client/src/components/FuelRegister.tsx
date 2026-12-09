@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api, errorMessage } from '../api';
 import { useAsync } from '../hooks';
-import { LowFuelAlert, PumpIcon, tankLevel } from './FuelVisuals';
+import { GradeTab, LowFuelAlert, PumpIcon, tankLevel } from './FuelVisuals';
 import { formatMoney, formatUnitPrice } from '../format';
 import type { FuelDelivery, FuelPosition } from '../fuelTypes';
 import { randomId } from '../paths';
@@ -53,7 +53,7 @@ export function FuelRegister({ locked, selected, onAdd }: {
     }
   };
 
-  return <section className="shrink-0 rounded-[20px] bg-white p-5 shadow-tile sm:p-7" aria-label="Fuel pumps and unpaid fuel">
+  return <section className="shrink-0 rounded-2xl bg-white p-5 shadow-tile sm:p-7" aria-label="Fuel pumps and unpaid fuel">
     <div className="mb-4 flex items-center justify-between gap-3">
       <h2 className="text-lg font-semibold">Fuel</h2>
       <button type="button" onClick={reload} className="rounded-lg px-2 py-1 text-sm font-medium text-brand hover:bg-brand-tint">Refresh</button>
@@ -88,14 +88,14 @@ export function FuelRegister({ locked, selected, onAdd }: {
             setEntry({ pump, key: randomId(), stationShiftId: station.data.stationShiftId });
           }}
           className="flex min-h-24 min-w-0 flex-col justify-between gap-2 rounded-2xl border border-outline-variant/60 p-4 text-left transition-colors hover:border-brand hover:bg-brand-tint/40 disabled:opacity-50">
-          <span className="flex min-w-0 items-center gap-3 font-semibold"><PumpIcon grade={pump.gradeName} /><span className="min-w-0">{pump.label}</span></span>
-          <span className="flex items-baseline justify-between gap-2 text-sm text-on-surface-variant"><span>{pump.gradeName}</span><span className="tnum whitespace-nowrap font-medium text-on-surface">{formatUnitPrice(pump.pricePerLiter)}/L</span></span>
+          <span className="flex min-w-0 items-start justify-between gap-2"><span className="min-w-0 text-[17px] font-bold leading-6">{pump.label}</span><PumpIcon grade={pump.gradeName} className="h-9 w-7" /></span>
+          <span className="flex items-center justify-between gap-2"><GradeTab name={pump.gradeName} /><span className="tnum whitespace-nowrap text-[16px] font-bold text-on-surface">{formatUnitPrice(pump.pricePerLiter)}<span className="text-[13px] font-medium text-outline">/L</span></span></span>
           {(() => {
             const tank = station.data?.tanks?.find((t) => t.id === pump.tankId);
             if (!tank) return null;
             const { percent, state } = tankLevel(tank.bookLiters, tank.capacityLiters);
             return <span className="flex items-center gap-2 text-xs text-outline" aria-label={`Tank ${Math.round(percent)} percent full`}>
-              <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-container"><span className="block h-full rounded-full" style={{ width: `${percent}%`, backgroundColor: state === 'critical' ? '#ba1a1a' : state === 'low' ? '#d97706' : '#2f7d57' }} /></span>
+              <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-container"><span className="block h-full rounded-full" style={{ width: `${percent}%`, backgroundColor: state === 'critical' ? 'var(--color-error)' : state === 'low' ? 'var(--color-amber-warn)' : 'var(--color-brand)' }} /></span>
               <span className="tnum">{Math.round(percent)}%</span>
             </span>;
           })()}
@@ -118,7 +118,7 @@ export function FuelRegister({ locked, selected, onAdd }: {
       <form id="manual-fuel" className="grid gap-5" onSubmit={(event) => { event.preventDefault(); void record(); }}>
         <p>{entry.pump.label} · {entry.pump.gradeName} · {formatUnitPrice(entry.pump.pricePerLiter)}/L</p>
         <label>Liters<input type="number" required min="0.001" max="1000" step="0.001" value={volume}
-          className="block w-full rounded-xl border border-outline-variant px-3 py-2" onChange={(event) => {
+          className="block w-full field-control" onChange={(event) => {
             setVolume(event.target.value);
             setError('');
           }} /></label>

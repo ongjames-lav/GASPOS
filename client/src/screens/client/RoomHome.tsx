@@ -36,7 +36,7 @@ export function RoomHome() {
     <div className="flex min-h-full flex-col bg-surface">
       <ClientHeader scanSlot={<ScanButton onSku={(sku) => navigate(`/client/products?sku=${encodeURIComponent(sku)}`)} />} />
 
-      <main className="flex flex-1 flex-col gap-5 px-6 py-6">
+      <main className="mx-auto w-full max-w-[1280px] flex flex-1 flex-col gap-5 px-6 py-6">
         <h1 className="font-serif text-[30px] leading-tight text-on-surface">What are you lighting today?</h1>
 
         {loading && <Spinner label="Loading rooms" />}
@@ -53,7 +53,7 @@ export function RoomHome() {
               <Link
                 key={tile.room}
                 to={`/client/products?room=${encodeURIComponent(tile.room)}`}
-                className={`group relative flex items-end overflow-hidden rounded-[18px] bg-surface-container shadow-tile ${
+                className={`group relative flex items-end overflow-hidden rounded-2xl bg-surface-container shadow-tile ${
                   index === 0 ? 'row-span-2' : ''
                 }`}
               >

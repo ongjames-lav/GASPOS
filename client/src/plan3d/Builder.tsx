@@ -7,7 +7,7 @@ import { Room3D } from './Room3D';
 
 const DEFAULT_ROOM = { width: 300, height: 150 };
 
-const field = 'h-11 rounded-xl border border-outline-variant bg-white px-3 text-[14px] text-on-surface outline-none focus:border-brand';
+const field = 'field-control h-11';
 const button = 'h-12 rounded-xl bg-surface-container-low px-4 text-[14px] font-medium text-on-surface disabled:opacity-50';
 
 interface Piece {
@@ -142,7 +142,7 @@ export function Builder({ plan, onSave, onCancel }: { plan: FloorPlan; onSave: (
         <svg
           ref={svg}
           viewBox={`0 0 ${room.width} ${room.height}`}
-          className="w-full touch-none select-none rounded-[18px] bg-white"
+          className="w-full touch-none select-none rounded-2xl bg-white"
           onPointerMove={move}
           onPointerUp={() => (drag.current = null)}
           onPointerCancel={() => (drag.current = null)}
@@ -183,7 +183,7 @@ export function Builder({ plan, onSave, onCancel }: { plan: FloorPlan; onSave: (
         </svg>
 
         {chosen ? (
-          <div className="flex flex-wrap items-end gap-3 rounded-[18px] bg-white p-4">
+          <div className="flex flex-wrap items-end gap-3 rounded-2xl bg-white p-4">
             <label className="flex min-w-40 flex-1 flex-col gap-1 text-[12px] text-outline">
               Name
               <input value={chosen.name} maxLength={60} onChange={(event) => change(chosen.id, { name: event.target.value })} className={field} />

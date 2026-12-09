@@ -73,7 +73,7 @@ export function RowScroll({ min, children }: { min: string; children: ReactNode 
 
 /** One block of a form page: white, rounded, with room to breathe. */
 export function Card({ children }: { children: ReactNode }) {
-  return <div className="flex flex-col gap-6 rounded-[20px] bg-white p-5 shadow-tile sm:p-8">{children}</div>;
+  return <div className="flex flex-col gap-6 panel p-5 sm:p-6">{children}</div>;
 }
 
 export function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -98,7 +98,7 @@ export const actionClass =
   'flex h-12 items-center justify-center gap-2 rounded-xl bg-surface-container-low px-4 text-[13px] font-medium text-on-surface hover:bg-surface-container';
 
 export const fieldClass =
-  'h-11 rounded-xl border border-outline-variant bg-white px-3 text-[14px] text-on-surface outline-none focus:border-brand';
+  'field-control h-11';
 
 /** A text field with its label on top (never a placeholder alone); the control goes inside. */
 export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {

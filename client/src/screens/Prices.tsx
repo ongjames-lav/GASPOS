@@ -96,7 +96,7 @@ function ClientPrices({ canEdit }: { canEdit: boolean }) {
     <Split
       side={
         <>
-          <label className="flex h-11 items-center gap-2 rounded-xl border border-outline-variant bg-white px-3">
+          <label className="flex h-11 items-center gap-2 field-control">
             <Icon name="search" className="text-[18px] text-outline" />
             <input
               value={term}
@@ -129,8 +129,8 @@ function ClientPrices({ canEdit }: { canEdit: boolean }) {
 function Split({ side, children }: { side: React.ReactNode; children: React.ReactNode }) {
   return (
     <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
-      <div className="flex flex-col gap-1 rounded-[18px] bg-white p-3 shadow-tile">{side}</div>
-      <div className="flex flex-col gap-4 rounded-[18px] bg-white p-6 shadow-tile">{children}</div>
+      <div className="flex flex-col gap-1 rounded-2xl bg-white p-3 shadow-tile">{side}</div>
+      <div className="flex flex-col gap-4 rounded-2xl bg-white p-6 shadow-tile">{children}</div>
     </div>
   );
 }
@@ -241,7 +241,7 @@ function PriceList({ canGroups }: { canGroups: boolean }) {
           </Banner>
         )}
 
-        <div className="overflow-x-auto rounded-[18px] bg-white shadow-tile">
+        <div className="overflow-x-auto rounded-2xl bg-white shadow-tile">
           <div style={columns} className="hidden min-w-fit items-end gap-2 border-b border-surface-container px-4 py-3 text-[12px] font-semibold text-outline md:grid">
             <span>Product</span>
             <span className="text-right">On hand</span>
@@ -337,9 +337,9 @@ function PriceRow({
         <span className="block truncate text-[12px] text-outline">{row.sku}</span>
       </span>
       <span className="flex flex-col items-start px-2 md:items-end">
-        <span className="text-[11px] text-outline md:hidden">On hand</span>
+        <span className="text-xs text-outline md:hidden">On hand</span>
         <span className="tnum text-[14px] text-on-surface">{row.onHand ?? '—'}</span>
-        {level && <span className={`text-[11px] font-semibold ${level === 'Over' ? 'text-brand' : 'text-error'}`}>{level}</span>}
+        {level && <span className={`text-xs font-semibold ${level === 'Over' ? 'text-brand' : 'text-error'}`}>{level}</span>}
       </span>
       <Captioned caption="Min"><Cell value={row.minStock} placeholder={String(DEFAULT_LOW)} step="1" label={`Minimum stock of ${row.name}`} onSave={(v) => saveProduct({ minStock: v })} onError={fail} /></Captioned>
       <Captioned caption="Max"><Cell value={row.maxStock} step="1" label={`Maximum stock of ${row.name}`} onSave={(v) => saveProduct({ maxStock: v })} onError={fail} /></Captioned>
@@ -372,7 +372,7 @@ function PriceRow({
 function Captioned({ caption, children }: { caption: string; children: ReactNode }) {
   return (
     <label className="flex min-w-0 flex-col gap-0.5">
-      <span className="truncate px-2 text-[11px] text-outline md:hidden">{caption}</span>
+      <span className="truncate px-2 text-xs text-outline md:hidden">{caption}</span>
       {children}
     </label>
   );

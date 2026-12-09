@@ -28,7 +28,7 @@ export function InternalReports() {
   return (
     <div className="flex min-h-full flex-col bg-surface">
       <AppHeader />
-      <main className="mx-auto flex w-full max-w-[1180px] flex-1 flex-col gap-4 px-6 py-5">
+      <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-4 px-6 py-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="font-serif text-[24px] text-on-surface">Internal reports</h1>
@@ -82,7 +82,7 @@ function Reading({ range }: { range: { from: string; to: string } }) {
       {loading && !data && <Spinner label="Loading the tills" />}
       {data && data.length === 0 && <EmptyState icon="receipt" title="No tills in this period" />}
       {data && data.length > 0 && (
-        <div className="flex flex-col gap-1 rounded-[18px] bg-white p-2 shadow-tile">
+        <div className="flex flex-col gap-1 rounded-2xl bg-white p-2 shadow-tile">
           {data.map((shift) => (
             <button
               key={shift.id}
@@ -153,7 +153,7 @@ function Register({ range, type, onType }: { range: { from: string; to: string }
       <div className="flex flex-col gap-2">
         {data?.map((r) => (
           <div key={`${r.type}${r.number}`} className="grid grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl bg-white px-4 py-3 text-[14px] shadow-tile sm:grid-cols-[56px_minmax(0,1.4fr)_minmax(0,1.2fr)_120px_120px_120px]">
-            <span className={`rounded-full px-2 py-1 text-center text-[11px] font-semibold ${r.type === 'SI' ? 'bg-brand-tint text-brand' : 'bg-surface-container text-on-surface-variant'}`}>{r.type}</span>
+            <span className={`rounded-lg px-2 py-1 text-center text-xs font-semibold ${r.type === 'SI' ? 'bg-brand-tint text-brand' : 'bg-surface-container text-on-surface-variant'}`}>{r.type}</span>
             <span className="min-w-0">
               <span className="block truncate font-medium text-on-surface">{r.number}</span>
               <span className="block truncate text-[12px] text-outline">

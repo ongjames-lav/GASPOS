@@ -35,7 +35,7 @@ export function MoneyField({
         step="0.01"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="tnum h-[52px] rounded-xl border border-outline-variant bg-white px-3 text-[16px] text-on-surface outline-none focus:border-brand"
+        className="tnum h-[52px] field-control"
       />
     </label>
   );
@@ -58,7 +58,7 @@ export function DialogShell({
 }) {
   return (
     <Overlay onClose={onClose} className="items-end justify-center pb-3 sm:items-center sm:pb-0">
-      <div className={`flex ${width} max-h-[90dvh] max-w-[calc(100%-1.5rem)] flex-col rounded-[24px] bg-white shadow-2xl`}>
+      <div className={`flex ${width} max-h-[90dvh] max-w-[calc(100%-1.5rem)] flex-col rounded-3xl bg-white shadow-2xl`}>
         <div className="flex flex-shrink-0 items-center justify-between gap-4 px-6 pb-4 pt-6 sm:px-8 sm:pt-8">
           <h2 className="font-serif text-[18px] text-on-surface">{title}</h2>
           <button type="button" onClick={onClose} aria-label="Close" className="text-outline hover:text-on-surface">
@@ -185,7 +185,7 @@ export function CashMovementDialog({
           value={reason}
           onChange={(event) => setReason(event.target.value)}
           placeholder="e.g. Change fund drop to safe"
-          className="h-[52px] rounded-xl border border-outline-variant bg-white px-3 text-[14px] text-on-surface outline-none focus:border-brand"
+          className="field-control h-[52px]"
         />
       </label>
     </DialogShell>
@@ -299,7 +299,7 @@ export function CloseShiftDialog({
             value={closingReason}
             onChange={(event) => setClosingReason(event.target.value)}
             placeholder="Explain the shortage or overage and any action taken."
-            className="rounded-xl border border-outline-variant bg-white px-3 py-2 text-[14px] text-on-surface outline-none focus:border-brand"
+            className="field-control"
           />
         </label>
       )}
@@ -355,7 +355,7 @@ export function EndOfDayDialog({ onClose, onDone }: { onClose: () => void; onDon
         value={value}
         onChange={(event) => set(event.target.value)}
         placeholder={hint}
-        className="h-[52px] rounded-xl border border-outline-variant bg-white px-3 text-[14px] text-on-surface outline-none focus:border-brand"
+        className="field-control h-[52px]"
       />
     </label>
   );

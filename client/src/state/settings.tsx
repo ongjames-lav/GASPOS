@@ -23,7 +23,7 @@ const FALLBACK: Settings = {
   receiptHeader: '',
   receiptFooter: '',
   consentText: 'Customer agrees to us storing their details.',
-  brandColor: '#0F6B3A',
+  brandColor: '#0A6B45',
   logoUrl: '',
   showroomEnabled: false,
   quotesEnabled: false,
@@ -64,6 +64,9 @@ function apply(settings: Settings) {
   root.setProperty('--font-sans', fontStack(settings.interfaceFont, 'inter'));
   const c = settings.brandColor;
   root.setProperty('--color-brand', c);
+  // The rail and header are the same green, darkened, so a business that picks its own colour recolours the whole shell.
+  root.setProperty('--color-sign', `color-mix(in srgb, ${c} 74%, black)`);
+  root.setProperty('--color-sign-high', `color-mix(in srgb, ${c} 88%, black)`);
   root.setProperty('--color-brand-dark', `color-mix(in srgb, ${c} 75%, black)`);
   root.setProperty('--color-brand-hover', `color-mix(in srgb, ${c} 85%, black)`);
   root.setProperty('--color-brand-tint', `color-mix(in srgb, ${c} 10%, white)`);

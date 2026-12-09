@@ -260,7 +260,7 @@ function Editor({ setup, reload }: { setup: Setup; reload: () => void }) {
         )}
       </div>
 
-      <div className="sticky top-[92px] overflow-hidden rounded-[18px] bg-surface-container-low py-4">
+      <div className="sticky top-[92px] overflow-hidden rounded-2xl bg-surface-container-low py-4">
         <InvoiceSlip invoice={sample(template, terminal, settings)} />
       </div>
     </div>

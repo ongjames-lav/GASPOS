@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { api, ApiError, errorMessage } from '../api';
 import { Banner } from './ui';
 
-const field = 'h-12 rounded-xl border border-outline-variant bg-white px-3 text-[15px] text-on-surface outline-none focus:border-brand';
+const field = 'field-control h-12';
 
 /** The API's answer to a wrong secret carries the attempts left; show both sentences. */
 function problem(error: unknown): string {

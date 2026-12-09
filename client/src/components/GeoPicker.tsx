@@ -76,7 +76,7 @@ export default function GeoPicker({ value, onChange }: { value: GeoValue; onChan
         change.current({ lat: p.lat, lng: p.lng });
       });
     } else marker.current.setLatLng(at);
-    if (!circle.current) circle.current = L.circle(at, { radius: value.radius, color: '#0F6B3A', fillColor: '#0F6B3A', fillOpacity: 0.15, weight: 2 }).addTo(m);
+    if (!circle.current) circle.current = L.circle(at, { radius: value.radius, color: '#0A6B45', fillColor: '#0A6B45', fillOpacity: 0.15, weight: 2 }).addTo(m);
     else circle.current.setLatLng(at).setRadius(value.radius);
     // A new radius shows the whole circle.
     if (fitted.current !== value.radius) {
@@ -116,7 +116,7 @@ export default function GeoPicker({ value, onChange }: { value: GeoValue; onChan
   };
 
   const radius = (next: number) => onChange({ radius: Math.min(MAX_RADIUS, Math.max(MIN_RADIUS, Math.round(next) || MIN_RADIUS)) });
-  const field = 'h-11 rounded-xl border border-outline-variant bg-white px-3 text-[14px] text-on-surface outline-none focus:border-brand';
+  const field = 'field-control h-11';
 
   return (
     <div className="flex flex-col gap-3">

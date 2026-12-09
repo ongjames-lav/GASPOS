@@ -94,14 +94,14 @@ function BranchCard({ branch: b, canEdit, onEdit }: { branch: AdminBranch; canEd
   const ready = b.ptuNumber !== '' && b.machineId !== '';
 
   return (
-    <article className={`flex flex-col gap-4 rounded-[20px] bg-white p-5 shadow-tile ${b.isActive ? '' : 'opacity-70'}`}>
+    <article className={`flex flex-col gap-4 rounded-2xl bg-white p-5 shadow-tile ${b.isActive ? '' : 'opacity-70'}`}>
       <div className="flex items-start gap-3">
         <span className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl bg-brand-tint font-serif text-[18px] font-bold text-brand">{b.code.slice(0, 3)}</span>
         <div className="min-w-0 flex-1">
           <h2 className="truncate font-serif text-[19px] leading-tight text-on-surface">{b.name}</h2>
           <p className="truncate text-[13px] text-outline">{[b.city, b.address].filter(Boolean).join(' · ') || 'No address yet'}</p>
         </div>
-        <span className={`flex-shrink-0 rounded-full px-3 py-1 text-[12px] font-semibold ${b.isActive ? 'bg-brand-tint text-brand' : 'bg-surface-container text-outline'}`}>
+        <span className={`flex-shrink-0 rounded-lg px-3 py-1 text-[12px] font-semibold ${b.isActive ? 'bg-brand-tint text-brand' : 'bg-surface-container text-outline'}`}>
           {b.isActive ? 'Open' : 'Closed'}
         </span>
       </div>

@@ -139,7 +139,7 @@ export function Returns() {
     <div className="flex min-h-full flex-col bg-surface">
       <AppHeader />
 
-      <main className="mx-auto flex w-full max-w-[1100px] flex-1 flex-col gap-4 px-6 py-5">
+      <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-4 px-6 py-5">
         <div>
           <h1 className="font-serif text-[24px] text-on-surface">Returns & exchanges</h1>
           <p className="text-[13px] text-outline">
@@ -186,7 +186,7 @@ export function Returns() {
         {source && (
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
             <div className="flex flex-col gap-3 lg:col-span-7">
-              <div className="rounded-[20px] bg-white p-5 shadow-tile sm:p-8">
+              <div className="panel p-5 sm:p-6">
                 <div className="flex items-start justify-between">
                   <div>
                     <div className="flex items-center gap-2">
@@ -203,7 +203,7 @@ export function Returns() {
                   </div>
 
                   <span
-                    className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold ${
+                    className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${
                       source.eligible ? 'bg-brand-tint text-brand' : 'bg-error-container text-error'
                     }`}
                   >
@@ -261,7 +261,7 @@ export function Returns() {
                           <div className="text-[12px] text-outline">
                             SKU: {line.sku} • {line.details}
                           </div>
-                          <div className="text-[11px] text-outline">
+                          <div className="text-xs text-outline">
                             Purchased {line.purchasedQuantity}
                             {line.alreadyReturnedQuantity > 0
                               ? ` • ${line.alreadyReturnedQuantity} already returned`
@@ -280,7 +280,7 @@ export function Returns() {
                                     update(line.orderLineId, { quantity: Math.min(eligible, next) })
                                   }
                                 />
-                                <span className="text-[11px] text-outline">of {eligible}</span>
+                                <span className="text-xs text-outline">of {eligible}</span>
                               </div>
 
                               <div className="flex flex-wrap gap-1.5">
@@ -290,7 +290,7 @@ export function Returns() {
                                     type="button"
                                     onClick={() => update(line.orderLineId, { reason })}
                                     aria-pressed={choice.reason === reason}
-                                    className={`rounded-lg px-2.5 py-1.5 text-[11px] font-medium transition-colors ${
+                                    className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
                                       choice.reason === reason
                                         ? 'bg-brand-tint text-brand'
                                         : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high'
@@ -304,7 +304,7 @@ export function Returns() {
                           )}
 
                           {eligible <= 0 && (
-                            <div className="mt-1 text-[11px] font-medium text-error">Fully returned</div>
+                            <div className="mt-1 text-xs font-medium text-error">Fully returned</div>
                           )}
                         </div>
                       </div>
@@ -315,12 +315,12 @@ export function Returns() {
             </div>
 
             <div className="flex flex-col gap-3 lg:col-span-5">
-              <div className="rounded-[20px] bg-white p-5 shadow-tile sm:p-8">
+              <div className="panel p-5 sm:p-6">
                 <div className="mb-2 flex items-center justify-between">
                   <h2 className="font-serif text-[18px] text-on-surface">Return assessment</h2>
                   {claim && (
                     <span
-                      className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                      className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
                         claim.status === 'Approved'
                           ? 'bg-brand-tint text-brand'
                           : 'bg-amber-tint text-amber-warn'
@@ -388,14 +388,14 @@ export function Returns() {
               {submitError && <Banner icon="error">{submitError}</Banner>}
 
               {claim?.status === 'Approved' ? (
-                <div className="flex flex-col items-center gap-2 rounded-[18px] bg-brand-tint p-5 text-center">
+                <div className="flex flex-col items-center gap-2 rounded-2xl bg-brand-tint p-5 text-center">
                   <Icon name="verified" className="text-[32px] text-brand" />
                   <div className="font-serif text-[18px] text-on-surface">Refund approved</div>
                   <p className="text-[13px] text-on-surface-variant">
                     {claim.number} • {formatMoney(claim.refundTotal)} via{' '}
                     {RESOLUTIONS.find((entry) => entry.value === claim.resolution)?.label}
                   </p>
-                  <p className="text-[11px] text-outline">
+                  <p className="text-xs text-outline">
                     Approved {claim.approvedAt ? dateOnly(claim.approvedAt) : ''} by supervisor override
                   </p>
                 </div>
@@ -416,7 +416,7 @@ export function Returns() {
                 </button>
               )}
 
-              <p className="flex items-center gap-1.5 text-[11px] text-outline">
+              <p className="flex items-center gap-1.5 text-xs text-outline">
                 <Icon name="lock" className="text-[14px]" />
                 Requires a manager or cashier supervisor PIN override.
               </p>
@@ -427,7 +427,7 @@ export function Returns() {
 
       {pinOpen && claim && (
         <Overlay onClose={() => setPinOpen(false)} className="items-center justify-center">
-          <div className="w-[420px] max-w-[calc(100%-1.5rem)] overflow-hidden rounded-[20px] bg-white shadow-sheet">
+          <div className="w-[420px] max-w-[calc(100%-1.5rem)] overflow-hidden rounded-2xl bg-white shadow-sheet">
             <div className="flex items-center justify-between border-b border-surface-container px-5 py-4">
               <div>
                 <h2 className="font-serif text-[18px] text-on-surface">Supervisor override</h2>
@@ -465,7 +465,7 @@ export function Returns() {
                 />
               </label>
 
-              <p className="text-[11px] text-outline">Demo supervisor PIN: 9999</p>
+              <p className="text-xs text-outline">Demo supervisor PIN: 9999</p>
 
               <button
                 type="button"

@@ -30,7 +30,7 @@ export function AccountMenu() {
         aria-expanded={open}
         aria-label="Account menu"
         title={associate?.name}
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white transition-transform active:scale-90"
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-sign-ink text-sign transition-transform active:scale-90"
       >
         <Icon name="person" className="text-[22px]" filled />
       </button>

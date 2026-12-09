@@ -327,7 +327,7 @@ function Pill({ active, onClick, children }: { active: boolean; onClick: () => v
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`h-10 rounded-full px-4 text-[13px] font-medium transition-colors ${active ? 'bg-brand text-white' : 'bg-white text-on-surface-variant shadow-tile hover:text-on-surface'}`}
+      className={`h-10 rounded-lg px-4 text-[13px] font-medium transition-colors ${active ? 'bg-brand text-white' : 'bg-white text-on-surface-variant shadow-tile hover:text-on-surface'}`}
     >
       {children}
     </button>
@@ -344,7 +344,7 @@ function Thumb({ url }: { url: string }) {
 
 function ProductCard({ item, changed, stockLabel, stocked, children }: { item: CatalogItem; changed: boolean; stockLabel: string; stocked: boolean; children: ReactNode }) {
   return (
-    <article className={`flex flex-col gap-3 rounded-[18px] bg-white p-4 shadow-tile ${changed ? 'ring-2 ring-brand' : ''}`}>
+    <article className={`flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-tile ${changed ? 'ring-2 ring-brand' : ''}`}>
       <div className="flex items-center gap-3">
         <Thumb url={item.imageUrl} />
         <div className="min-w-0 flex-1">
@@ -352,7 +352,7 @@ function ProductCard({ item, changed, stockLabel, stocked, children }: { item: C
           <p className="truncate text-[12px] text-outline">
             {item.sku} · {item.category}
           </p>
-          <span className={`mt-1 inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${stocked ? 'bg-brand-tint text-brand' : 'bg-surface-container text-outline'}`}>{stockLabel}</span>
+          <span className={`mt-1 inline-block rounded-lg px-2.5 py-0.5 text-xs font-semibold ${stocked ? 'bg-brand-tint text-brand' : 'bg-surface-container text-outline'}`}>{stockLabel}</span>
         </div>
       </div>
       {children}
@@ -383,7 +383,7 @@ function ProductPanel({
   const button = 'h-11 rounded-xl px-4 text-[13px] font-semibold disabled:opacity-50';
 
   return (
-    <div className="flex flex-col gap-3 rounded-[20px] bg-surface-container-low p-4">
+    <div className="flex flex-col gap-3 rounded-2xl bg-surface-container-low p-4">
       <div className="flex items-center gap-3">
         <Thumb url={product.imageUrl} />
         <div className="min-w-0">
@@ -460,7 +460,7 @@ function ProductPanel({
                 <span className="block truncate text-[14px] font-medium text-on-surface">{row.name}</span>
                 <span className="text-[12px] text-outline">{row.code}</span>
               </span>
-              <span className={`flex-shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${row.quantity > 0 ? 'bg-brand-tint text-brand' : 'bg-surface-container text-outline'}`}>
+              <span className={`flex-shrink-0 rounded-lg px-2.5 py-0.5 text-xs font-semibold ${row.quantity > 0 ? 'bg-brand-tint text-brand' : 'bg-surface-container text-outline'}`}>
                 {row.quantity > 0 ? `${row.quantity} on hand` : 'Not stocked'}
               </span>
             </div>

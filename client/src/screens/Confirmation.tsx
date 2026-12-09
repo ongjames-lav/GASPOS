@@ -44,7 +44,7 @@ export function Confirmation() {
 
         {order && (
           <div className="flex flex-col gap-4">
-            <div className="flex flex-col items-center gap-2 rounded-[20px] bg-white p-8 shadow-tile">
+            <div className="flex flex-col items-center gap-2 rounded-2xl bg-white p-8 shadow-tile">
               <div className="animate-pop-in flex h-16 w-16 items-center justify-center rounded-full bg-brand-tint">
                 <Icon name="check" className="text-[36px] text-brand" />
               </div>
@@ -61,7 +61,7 @@ export function Confirmation() {
               <div className="mt-4 grid w-full grid-cols-2 gap-4">
                 <div className="flex flex-col gap-3 rounded-2xl bg-surface-container-low p-5">
                   <div>
-                    <div className="text-[11px] font-semibold text-outline">
+                    <div className="text-xs font-semibold text-outline">
                       Order reference
                     </div>
                     <div className="tnum text-[26px] font-bold tracking-tight text-on-surface">
@@ -75,12 +75,12 @@ export function Confirmation() {
                   </div>
 
                   {order.balance === 0 ? (
-                    <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand-tint px-2.5 py-1 text-[11px] font-semibold text-brand">
+                    <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand-tint px-2.5 py-1 text-xs font-semibold text-brand">
                       <Icon name="verified" className="text-[14px]" filled />
                       Paid in full • {formatMoney(order.paid)}
                     </div>
                   ) : (
-                    <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-amber-tint px-2.5 py-1 text-[11px] font-semibold text-amber-warn">
+                    <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-amber-tint px-2.5 py-1 text-xs font-semibold text-amber-warn">
                       <Icon name="hourglass_top" className="text-[14px]" />
                       {order.paid > 0 ? `${formatMoney(order.balance)} balance due` : 'Pending payment'}
                     </div>
@@ -89,7 +89,7 @@ export function Confirmation() {
 
                 <div className="flex flex-col items-center justify-center gap-3 rounded-2xl bg-surface-container-low p-5">
                   <QRCodeSVG value={order.summary.number} size={132} level="M" bgColor="#f6f3f5" fgColor="#1b1b1d" />
-                  <div className="text-center text-[11px] text-outline">
+                  <div className="text-center text-xs text-outline">
                     Tap code to enlarge for co-viewing
                   </div>
                 </div>
@@ -98,7 +98,7 @@ export function Confirmation() {
               <div className="mt-2 flex w-full items-center gap-3 rounded-2xl bg-surface-container-low p-4">
                 <Icon name="storefront" className="text-[20px] text-brand" />
                 <div className="flex-1">
-                  <div className="text-[11px] font-semibold text-outline">
+                  <div className="text-xs font-semibold text-outline">
                     Pick-up location
                   </div>
                   <div className="text-[14px] font-medium text-on-surface">{order.pickupPoint}</div>
@@ -107,7 +107,7 @@ export function Confirmation() {
               </div>
             </div>
 
-            <div className="rounded-[20px] bg-white p-6 shadow-tile">
+            <div className="rounded-2xl bg-white p-6 shadow-tile">
               <div className="mb-3 flex items-center justify-between">
                 <h2 className="flex items-center gap-2 font-serif text-[19px] text-on-surface">
                   <Icon name="receipt_long" className="text-[20px] text-outline" />

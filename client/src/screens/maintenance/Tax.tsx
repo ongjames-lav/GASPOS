@@ -48,7 +48,7 @@ function TaxClassRow({ tax, onSave }: { tax: TaxClass; onSave: (tax: TaxClass, n
   const [name, setName] = useState(tax.name);
   const [zeroRated, setZeroRated] = useState(tax.zeroRated);
   const [percent, setPercent] = useState(String(Math.round(tax.rate * 10000) / 100));
-  const input = 'h-11 rounded-xl border border-outline-variant bg-white px-3 text-[14px] text-on-surface outline-none focus:border-brand';
+  const input = 'field-control h-11';
 
   return (
     <div className="grid grid-cols-[1fr_96px_auto_auto] items-center gap-2">

@@ -42,7 +42,7 @@ export function ProductList() {
     <div className="flex min-h-full flex-col bg-surface">
       <ClientHeader scanSlot={<ScanButton onSku={(sku) => update('sku', sku)} />} />
 
-      <main className="flex-1 px-6 py-5">
+      <main className="mx-auto w-full max-w-[1280px] flex-1 px-6 py-5">
         <div className="mb-4 flex items-center gap-3">
           <Link
             to="/client"
