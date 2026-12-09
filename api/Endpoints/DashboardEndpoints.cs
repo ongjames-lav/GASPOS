@@ -34,6 +34,14 @@ public static class DashboardEndpoints
                 .OrderByDescending(s => s.ClosedAt).Select(s => new { s.Id, s.ClosedAt, s.ClosingReason }).FirstOrDefaultAsync(ct);
             var meterDifferences = lastShift is null ? 0 : await db.StationShiftNozzleMeters.CountAsync(m => m.StationShiftId == lastShift.Id && m.Closing != null
                 && m.VarianceLiters != 0m, ct);
+            var tanks = await db.FuelTanks.AsNoTracking().Where(t => t.BranchId == branch && t.Active).OrderBy(t => t.Code)
+                .Select(t => new
+                {
+                    t.Id, t.Code, t.Name, Grade = t.Grade.Name, t.CapacityLiters,
+                    BookLiters = db.FuelMovements.Where(m => m.TankId == t.Id).Sum(m => (decimal?)m.QuantityLiters) ?? 0m,
+                    LastMeasurement = db.FuelTankMeasurements.Where(m => m.TankId == t.Id).OrderByDescending(m => m.MeasuredAt)
+                        .Select(m => (decimal?)m.ObservedLiters).FirstOrDefault(),
+                }).ToListAsync(ct);
             var businessDate = clock.DateOf(now);
             var zReadingDone = await db.ZReadings.AnyAsync(z => z.BranchId == branch && z.BusinessDate == businessDate, ct);
 
@@ -43,7 +51,7 @@ public static class DashboardEndpoints
                 Liters = fuelByGrade.Sum(g => g.Liters), FuelByGrade = fuelByGrade,
                 PendingCount = pending?.Count ?? 0, PendingAmount = pending?.Amount ?? 0m,
                 ActivePumps = activePumps, OpenTill = openTills, OpenTillCount = openTillCount, LastShift = lastShift, MeterDifferences = meterDifferences,
-                ZReadingDone = zReadingDone,
+                ZReadingDone = zReadingDone, Tanks = tanks,
             });
         });
     }

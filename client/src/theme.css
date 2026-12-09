@@ -24,18 +24,18 @@
   --color-brand-ink: #95e9ab;
 
   /* Surfaces */
-  --color-surface: #fcf8fb;
+  --color-surface: #f6f6f5;
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f6f3f5;
-  --color-surface-container: #f0edef;
-  --color-surface-container-high: #eae7ea;
-  --color-surface-container-highest: #e4e2e4;
+  --color-surface-container-low: #f1f1f0;
+  --color-surface-container: #ebebea;
+  --color-surface-container-high: #e4e4e3;
+  --color-surface-container-highest: #dddddc;
 
   /* Ink */
   --color-on-surface: #1b1b1d;
-  --color-on-surface-variant: #3f4940;
-  --color-outline: #6f7a70;
-  --color-outline-variant: #bfc9be;
+  --color-on-surface-variant: #43464a;
+  --color-outline: #6b6f73;
+  --color-outline-variant: #c8cacc;
 
   /* Functional semantics */
   --color-amber-warn: #d97706;
@@ -47,6 +47,8 @@
   /* Typography */
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-serif: 'Playfair Display', Georgia, serif;
+  /* The POINT7VEN wordmark keeps its serif even when headings are set to a sans family. */
+  --font-brand: 'Playfair Display', Georgia, serif;
 
   /* Shapes */
   --radius-control: 14px;

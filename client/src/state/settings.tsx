@@ -31,7 +31,7 @@ const FALLBACK: Settings = {
   advanceOrdersEnabled: false,
   drEnabled: false,
   merchandiseEnabled: true,
-  headingFont: 'playfair',
+  headingFont: 'inter',
   interfaceFont: 'inter',
   drPrefix: 'DR',
   drFooter: '',
@@ -60,7 +60,7 @@ function stored(): Settings | null {
 function apply(settings: Settings) {
   setMoneyFormat(settings.currencySymbol, settings.locale);
   const root = document.documentElement.style;
-  root.setProperty('--font-serif', fontStack(settings.headingFont, 'playfair'));
+  root.setProperty('--font-serif', fontStack(settings.headingFont, 'inter'));
   root.setProperty('--font-sans', fontStack(settings.interfaceFont, 'inter'));
   const c = settings.brandColor;
   root.setProperty('--color-brand', c);

@@ -925,7 +925,7 @@ public class BusinessSettings
     /// <summary>Minutes without any use before a signed-in screen locks itself; 0 = never. Not applied on the Register or the counter.</summary>
     public int IdleTimeoutMinutes { get; set; } = 5;
     public bool MerchandiseEnabled { get; set; } = true;
-    public string HeadingFont { get; set; } = "playfair";
+    public string HeadingFont { get; set; } = "inter";
     public string InterfaceFont { get; set; } = "inter";
 
     /// <summary>Optional: delivery receipts (DR), a delivery document that is billed later as a sales invoice.</summary>

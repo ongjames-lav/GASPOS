@@ -44,6 +44,7 @@ export type FuelStation = {
   shiftId: number | null;
   tillOpen: boolean;
   positions: FuelPosition[];
+  tanks?: { id: number; code: string; name: string; grade: string; capacityLiters: number; bookLiters: number }[];
   pending: FuelDelivery[];
   assigned: (FuelDelivery & { orderId: number; orderNumber: string; orderStatus: number; balance: number; requiresReview: boolean })[];
 };
@@ -79,7 +80,7 @@ export type FuelTank = {
 export type FuelSupplier = { id: number; name: string; tin: string | null; active: boolean };
 export type FuelReceipt = {
   id: number; reference: string; supplierId: number; supplier: string; tankId: number; tank: string;
-  invoicedLiters: number; verifiedLiters: number; differenceLiters: number; status: number; receivedAt: string;
+  invoicedLiters: number; verifiedLiters: number; differenceLiters: number; status: number | string; receivedAt: string;
   approvedAt: string | null; notes: string | null;
 };
 export type FuelMeasurement = {
@@ -89,7 +90,7 @@ export type FuelMeasurement = {
 export type FuelException = {
   id: number; stationShiftId: number | null; positionId: number | null; tankId: number | null;
   fuelDeliveryId: number | null; controllerEventId: number | null; kind: string; description: string; reason: string;
-  status: number; createdAt: string; reviewedAt: string | null;
+  status: number | string; createdAt: string; reviewedAt: string | null;
 };
 export type FuelPrice = { id: number; gradeId: number; pricePerLiter: number; effectiveAt: string; reason: string | null };
 export type FuelOperationsData = {
@@ -117,7 +118,7 @@ export type FuelReconciliation = {
     controllerVariance: number | null }[];
   tanks: { id: number; code: string; name: string; capacityLiters: number; bookLiters: number; observedLiters: number | null;
     varianceLiters: number | null; toleranceLiters: number; hasVariance: boolean; requiresReview: boolean }[];
-  tillSessions: { id: number; tillNumber: number; tillLabel: string; associateId: number; cashier: string; status: number;
+  tillSessions: { id: number; tillNumber: number; tillLabel: string; associateId: number; cashier: string; status: number | string;
     openedAt: string; closedAt: string | null; expectedCash: number; actualCash: number | null; variance: number | null;
     closingReason: string | null; cashPayments: number; nonCashPayments: number }[];
   outstandingFuel: FuelOutstanding[];

@@ -79,7 +79,7 @@ export function Card({ children }: { children: ReactNode }) {
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-2">
-      <h3 className="text-[11px] font-semibold uppercase tracking-wide text-outline">{title}</h3>
+      <h3 className="text-[13px] font-semibold text-on-surface-variant">{title}</h3>
       {children}
     </section>
   );

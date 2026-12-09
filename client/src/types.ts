@@ -631,6 +631,8 @@ export interface Shift {
   openedAt: string;
   openingCash: number;
   status: 'Open' | 'Closed';
+  tillNumber?: number | null;
+  tillLabel?: string | null;
 }
 
 export interface ShiftReading {
@@ -1089,6 +1091,7 @@ export interface DashboardData {
   transactions: number;
   liters: number;
   fuelByGrade: { grade: string; liters: number; amount: number }[];
+  tanks: { id: number; code: string; name: string; grade: string; capacityLiters: number; bookLiters: number; lastMeasurement: number | null }[];
   pendingCount: number;
   pendingAmount: number;
   activePumps: number;

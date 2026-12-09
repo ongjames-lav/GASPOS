@@ -4,6 +4,7 @@ import { AppHeader } from '../components/AppHeader';
 import { Banner, Icon, Spinner } from '../components/ui';
 import { clockTime, formatMoney } from '../format';
 import { useAsync } from '../hooks';
+import { GradeDot, LowFuelAlert, ShareBar, TankGauge, gradeColor } from '../components/FuelVisuals';
 import { useAuth } from '../state/auth';
 
 const panel = 'rounded-[20px] border border-outline-variant/40 bg-white p-5 shadow-sm sm:p-7';
@@ -33,6 +34,7 @@ export function Dashboard() {
       {error && <Banner icon="error">{error}</Banner>}
       {loading && !data && <Spinner label="Loading station overview" />}
       {data && <>
+        <LowFuelAlert tanks={data.tanks} />
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {[
             { title: 'Sales today', value: formatMoney(data.sales), description: `${data.transactions} completed sales` },
@@ -48,29 +50,39 @@ export function Dashboard() {
         </div>
         <div className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <section className={panel}>
-            <h2 className="mb-3 text-balance font-serif text-xl">Dispensed by fuel grade</h2>
-            {data.fuelByGrade.length ? <div className="overflow-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="text-outline"><tr><th className="pb-2">Grade</th><th className="pb-2 text-right">Liters</th><th className="pb-2 text-right">Dispenser amount</th></tr></thead>
-                <tbody>{data.fuelByGrade.map((row) => <tr key={row.grade} className="border-t border-outline-variant/40">
-                  <td className="py-2 font-medium">{row.grade}</td>
-                  <td className="tnum py-2 text-right">{row.liters.toFixed(3)}</td>
-                  <td className="tnum py-2 text-right">{formatMoney(row.amount)}</td>
-                </tr>)}</tbody>
-              </table>
-            </div> : <p className="text-sm text-outline">
-              {data.activePumps ? 'Fuel recorded today appears here.' : 'Set up fuel grades and pump positions in Maintenance.'}
-            </p>}
-            {!data.activePumps && can('products.manage') && <Link to="/maintenance/fuel" className="mt-3 inline-flex text-sm font-medium text-brand underline">Set up fuel grades</Link>}
+            <h2 className="mb-4 text-balance font-serif text-xl">Fuel tanks</h2>
+            {data.tanks.length ? <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
+              {data.tanks.map((tank) => <TankGauge key={tank.id} code={tank.code} name={tank.name} grade={tank.grade}
+                capacity={tank.capacityLiters} book={tank.bookLiters} measured={tank.lastMeasurement} />)}
+            </div> : <p className="text-sm text-outline">Add your tanks and their opening dip in Maintenance → Fuel inventory.</p>}
+            {data.tanks.length > 0 && <p className="mt-4 text-sm text-outline">Fill shows book stock. The arrow on the left edge marks the last dip.</p>}
           </section>
-          <section className={panel}>
-            <h2 className="mb-3 text-balance font-serif text-xl">Last closed shift</h2>
-            {data.lastShift ? <dl className="grid gap-2 text-sm">
-              <div className="flex justify-between gap-2"><dt>Cash variance</dt><dd className="tnum font-medium">{formatMoney(data.lastShift.variance ?? 0)}</dd></div>
-              <div className="flex justify-between gap-2"><dt>Pump meters with a difference</dt><dd className="tnum font-medium">{data.meterDifferences}</dd></div>
-            </dl> : <p className="text-sm text-outline">Closed-shift readings appear here after the first shift closes.</p>}
-            {reconcile && <Link to="/reports/fuel-reconciliation" className="mt-3 inline-flex text-sm font-medium text-brand underline">View fuel reconciliation</Link>}
-          </section>
+          <div className="grid content-start gap-4">
+            <section className={panel}>
+              <h2 className="mb-4 text-balance font-serif text-xl">Dispensed by fuel grade</h2>
+              {data.fuelByGrade.length ? <ul className="grid gap-4">
+                {data.fuelByGrade.map((row) => <li key={row.grade}>
+                  <div className="mb-1.5 flex items-baseline justify-between gap-3">
+                    <span className="flex items-center gap-2 font-medium"><GradeDot name={row.grade} />{row.grade}</span>
+                    <span className="tnum text-sm text-on-surface-variant">{row.liters.toFixed(3)} L · {formatMoney(row.amount)}</span>
+                  </div>
+                  <ShareBar value={row.liters} max={Math.max(...data.fuelByGrade.map((g) => g.liters))} color={gradeColor(row.grade)}
+                    label={`${row.grade}: ${row.liters.toFixed(3)} liters, ${formatMoney(row.amount)}`} />
+                </li>)}
+              </ul> : <p className="text-sm text-outline">
+                {data.activePumps ? 'Fuel recorded today appears here.' : 'Set up fuel grades and pump positions in Maintenance.'}
+              </p>}
+              {!data.activePumps && can('products.manage') && <Link to="/maintenance/fuel" className="mt-3 inline-flex text-sm font-medium text-brand underline">Set up fuel grades</Link>}
+            </section>
+            <section className={panel}>
+              <h2 className="mb-3 text-balance font-serif text-xl">Last closed shift</h2>
+              {data.lastShift ? <dl className="grid gap-2 text-sm">
+                <div className="flex justify-between gap-2"><dt>Cash variance</dt><dd className="tnum font-medium">{formatMoney(data.lastShift.variance ?? 0)}</dd></div>
+                <div className="flex justify-between gap-2"><dt>Pump meters with a difference</dt><dd className={`tnum font-medium ${data.meterDifferences ? 'text-error' : ''}`}>{data.meterDifferences}</dd></div>
+              </dl> : <p className="text-sm text-outline">Closed-shift readings appear here after the first shift closes.</p>}
+              {reconcile && <Link to="/reports/fuel-reconciliation" className="mt-3 inline-flex text-sm font-medium text-brand underline">View fuel reconciliation</Link>}
+            </section>
+          </div>
         </div>
         <div className="flex flex-wrap gap-2">
           {can('till.manage') && <Link className={action} to="/shifts"><Icon name="payments" /> Till &amp; shifts</Link>}

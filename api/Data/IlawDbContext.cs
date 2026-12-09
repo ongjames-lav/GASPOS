@@ -537,7 +537,7 @@ public class AppDb(DbContextOptions<AppDb> options) : DbContext(options)
             e.Property(x => x.VatRegistered).HasDefaultValueSql("1");
             e.Property(x => x.BranchEditsCatalogue).HasDefaultValueSql("0");
             e.Property(x => x.IdleTimeoutMinutes).HasDefaultValueSql("5");
-            e.Property(x => x.HeadingFont).HasMaxLength(24).HasDefaultValue("playfair");
+            e.Property(x => x.HeadingFont).HasMaxLength(24).HasDefaultValue("inter");
             e.Property(x => x.InterfaceFont).HasMaxLength(24).HasDefaultValue("inter");
             e.Property(x => x.DrPrefix).HasMaxLength(10).HasDefaultValueSql("'DR'");
             e.Property(x => x.DrFooter).HasDefaultValueSql("''");

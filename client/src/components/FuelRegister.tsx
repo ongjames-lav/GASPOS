@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { api, errorMessage } from '../api';
 import { useAsync } from '../hooks';
+import { LowFuelAlert, PumpIcon, tankLevel } from './FuelVisuals';
 import { formatMoney, formatUnitPrice } from '../format';
 import type { FuelDelivery, FuelPosition } from '../fuelTypes';
 import { randomId } from '../paths';
-import { Banner, Icon } from './ui';
+import { Banner } from './ui';
 import { DialogShell } from './TillDialogs';
 
 const lit = (value: number) => value.toFixed(3);
@@ -54,15 +55,31 @@ export function FuelRegister({ locked, selected, onAdd }: {
 
   return <section className="shrink-0 rounded-[20px] bg-white p-5 shadow-tile sm:p-7" aria-label="Fuel pumps and unpaid fuel">
     <div className="mb-4 flex items-center justify-between gap-3">
-      <h2 className="font-semibold">Fuel pumps</h2>
-      <button type="button" onClick={reload} className="rounded-lg px-2 py-1 text-sm text-brand">Refresh fuel</button>
+      <h2 className="text-lg font-semibold">Fuel</h2>
+      <button type="button" onClick={reload} className="rounded-lg px-2 py-1 text-sm font-medium text-brand hover:bg-brand-tint">Refresh</button>
     </div>
     {station.error && <Banner icon="error">{station.error}</Banner>}
+    {!!station.data?.pending.length && <div className="mb-5">
+      <h3 className="mb-2 text-sm font-medium text-on-surface-variant">Ready to sell</h3>
+      <div className="divide-y divide-surface-container rounded-2xl border border-outline-variant/60">
+        {station.data.pending.map((delivery) => <div key={delivery.id} className="flex items-center justify-between gap-4 px-4 py-3">
+          <div className="min-w-0">
+            <div className="font-medium">{delivery.positionLabel}</div>
+            <div className="text-sm text-outline">{delivery.gradeName} · <span className="tnum">{lit(delivery.liters)} L</span></div>
+          </div>
+          <div className="tnum ml-auto text-lg font-semibold">{formatMoney(delivery.total)}</div>
+          <button type="button" disabled={locked || selected.includes(delivery.id)}
+            className="h-11 shrink-0 rounded-xl bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-hover disabled:bg-surface-container-high disabled:text-outline"
+            onClick={() => void onAdd(delivery)}>{selected.includes(delivery.id) ? 'In sale' : 'Add to sale'}</button>
+        </div>)}
+      </div>
+    </div>}
     {station.data?.positions.length === 0 && <p className="text-sm text-outline">Set up fuel grades and pumps under Maintenance.</p>}
     {!!station.data?.positions.length && <>
       {station.data.stationShiftId === null && <p className="mb-2 text-sm text-outline">Open the station fuel shift before recording fuel.</p>}
       {station.data.stationShiftId !== null && !station.data.tillOpen && <p className="mb-2 text-sm text-outline">Open your cashier till session to record manual fuel.</p>}
-      <div className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 sm:grid-cols-3">
+      <h3 className="mb-2 text-sm font-medium text-on-surface-variant">Record fuel at a pump</h3>
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-3">
         {station.data.positions.map((pump) => <button type="button" key={pump.id}
           disabled={locked || station.data?.stationShiftId == null || !station.data?.tillOpen}
           onClick={() => {
@@ -70,20 +87,22 @@ export function FuelRegister({ locked, selected, onAdd }: {
             setVolume(''); setError('');
             setEntry({ pump, key: randomId(), stationShiftId: station.data.stationShiftId });
           }}
-          className="flex min-w-0 flex-col gap-2 rounded-2xl border border-outline-variant/60 p-4 text-left text-sm hover:border-brand disabled:opacity-50">
-          <span className="flex min-w-0 items-start gap-2 font-semibold"><Icon name="local_gas_station" className="shrink-0 text-brand" /><span className="min-w-0 break-words">{pump.label}</span></span>
-          <span className="break-words">{pump.gradeName} · <span className="whitespace-nowrap">{formatUnitPrice(pump.pricePerLiter)}/L</span></span>
+          className="flex min-h-24 min-w-0 flex-col justify-between gap-2 rounded-2xl border border-outline-variant/60 p-4 text-left transition-colors hover:border-brand hover:bg-brand-tint/40 disabled:opacity-50">
+          <span className="flex min-w-0 items-center gap-3 font-semibold"><PumpIcon grade={pump.gradeName} /><span className="min-w-0">{pump.label}</span></span>
+          <span className="flex items-baseline justify-between gap-2 text-sm text-on-surface-variant"><span>{pump.gradeName}</span><span className="tnum whitespace-nowrap font-medium text-on-surface">{formatUnitPrice(pump.pricePerLiter)}/L</span></span>
+          {(() => {
+            const tank = station.data?.tanks?.find((t) => t.id === pump.tankId);
+            if (!tank) return null;
+            const { percent, state } = tankLevel(tank.bookLiters, tank.capacityLiters);
+            return <span className="flex items-center gap-2 text-xs text-outline" aria-label={`Tank ${Math.round(percent)} percent full`}>
+              <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-container"><span className="block h-full rounded-full" style={{ width: `${percent}%`, backgroundColor: state === 'critical' ? '#ba1a1a' : state === 'low' ? '#d97706' : '#2f7d57' }} /></span>
+              <span className="tnum">{Math.round(percent)}%</span>
+            </span>;
+          })()}
         </button>)}
       </div>
     </>}
-    <div className="mt-4 max-h-40 overflow-y-auto">
-      {station.data?.pending.map((delivery) => <div key={delivery.id} className="flex items-center justify-between gap-3 border-t border-surface-container py-3 text-sm">
-        <span>{delivery.positionLabel} · {delivery.gradeName} · {lit(delivery.liters)} L · {formatMoney(delivery.total)}</span>
-        <button type="button" disabled={locked || selected.includes(delivery.id)}
-          className="shrink-0 rounded-lg bg-brand-tint px-2 py-1 font-medium text-brand disabled:opacity-50"
-          onClick={() => void onAdd(delivery)}>{selected.includes(delivery.id) ? 'In sale' : 'Add to sale'}</button>
-      </div>)}
-    </div>
+    <div className="mt-4 empty:hidden"><LowFuelAlert tanks={station.data?.tanks} /></div>
     {!!assignedOrders.length && <div className="mt-3 border-t border-surface-container pt-3">
       <h3 className="mb-1 text-sm font-semibold">Fuel attached to cashier sales</h3>
       <div className="max-h-32 overflow-y-auto">

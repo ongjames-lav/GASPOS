@@ -14,7 +14,7 @@ export default defineConfig(({ mode }) => ({
     // and no SameSite exception. changeOrigin stays false to preserve the host.
     proxy: {
       '/api': {
-        target: 'http://127.0.0.1:5176',
+        target: loadEnv(mode, '.', 'VITE_').VITE_API_PROXY ?? 'http://127.0.0.1:5176',
         changeOrigin: false,
       },
     },

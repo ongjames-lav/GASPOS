@@ -174,12 +174,14 @@ function TillCard() {
       <Section title="Till">
         {shift ? (
           <>
-            <div className="flex items-center gap-2 text-[14px] text-on-surface">
-              <Icon name="point_of_sale" className="text-[18px] text-brand" filled />
-              <span className="font-semibold">Open</span>
-              <span className="text-outline">
-                {shift.associateName} • since {clockTime(shift.openedAt)}
-              </span>
+            <div className="flex flex-col gap-1">
+              <div className="flex items-center gap-2 text-[16px] font-semibold text-on-surface">
+                <span className="h-2.5 w-2.5 rounded-full bg-brand" aria-hidden />
+                {shift.tillLabel ?? 'Till'} is open
+              </div>
+              <div className="text-[14px] text-outline">
+                {shift.associateName} · since {clockTime(shift.openedAt)} · float <span className="tnum">{formatMoney(shift.openingCash)}</span>
+              </div>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <button type="button" onClick={() => setTill('cash')} className={actionClass}>

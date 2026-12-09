@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { VarianceBar } from '../components/FuelVisuals';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
 import { AppHeader } from '../components/AppHeader';
@@ -10,6 +11,9 @@ import type { FuelException, FuelOutstanding, FuelReconciliation, PtsControllerE
 const card = 'rounded-[20px] bg-white p-5 shadow-tile sm:p-8';
 const headings = 'bg-brand-tint px-3 py-2 font-semibold';
 const cell = 'whitespace-nowrap border-b border-surface-container px-3 py-2';
+// The API sends enum names ("Open"); older rows and tests may still carry the number.
+const isOpen = (status: number | string) => status === 0 || status === 'Open';
+const exceptionStatus = (status: number | string) => typeof status === 'string' ? status : ['Open', 'Approved', 'Rejected', 'Resolved'][status] ?? 'Unknown';
 const differenceClass = (value: number | null) => value == null || value === 0 ? 'text-outline' : 'font-semibold text-error';
 
 type ClosingSnapshot = {
@@ -49,6 +53,8 @@ export function FuelReport() {
     const closedAt = new Date(data?.shift?.closedAt ?? 0).getTime();
     return new Date(item.createdAt).getTime() > closedAt || (item.reviewedAt != null && new Date(item.reviewedAt).getTime() > closedAt);
   }) : [];
+  const hasController = rows.some((row) => row.controllerOpening != null || row.controllerClosing != null) || controllerEvents.length > 0;
+  const nozzleHeadings = ['Nozzle', 'Opening (L)', 'Closing (L)', 'Recorded (L)', 'Variance (L)', ...(hasController ? ['PTS-2 opening', 'PTS-2 closing', 'PTS-2 variance'] : []), 'Unclaimed fuel'];
   const outstandingChanged = !!snapshot && JSON.stringify(liveOutstandingFuel) !== JSON.stringify(snapshot.outstandingFuel);
   return <div className="min-h-full bg-surface">
     <AppHeader />
@@ -68,12 +74,12 @@ export function FuelReport() {
           </div>
           <h2 className="mb-3 font-semibold">Nozzle meter reconciliation</h2>
           {rows.length ? <div className="overflow-x-auto"><table className="w-full text-left text-sm">
-            <thead><tr>{['Nozzle', 'Opening (L)', 'Closing (L)', 'Recorded (L)', 'Variance (L)', 'PTS-2 opening', 'PTS-2 closing', 'PTS-2 variance', 'Unclaimed fuel'].map((label) => <th key={label} className={headings}>{label}</th>)}</tr></thead>
+            <thead><tr>{nozzleHeadings.map((label) => <th key={label} className={headings}>{label}</th>)}</tr></thead>
             <tbody>{rows.map((row) => <tr key={row.positionId}>
               <td className={cell}>{row.positionLabel}</td><td className={cell}>{row.opening.toFixed(3)}</td><td className={cell}>{row.closing?.toFixed(3) ?? '—'}</td>
-              <td className={cell}>{row.recorded.toFixed(3)}</td><td className={`${cell} ${differenceClass(row.variance)}`}>{row.variance?.toFixed(3) ?? '—'}</td>
-              <td className={cell}>{row.controllerOpening?.toFixed(3) ?? '—'}</td><td className={cell}>{row.controllerClosing?.toFixed(3) ?? '—'}</td>
-              <td className={`${cell} ${differenceClass(row.controllerVariance)}`}>{row.controllerVariance?.toFixed(3) ?? '—'}</td>
+              <td className={cell}>{row.recorded.toFixed(3)}</td><td className={cell}><VarianceBar value={row.variance ?? null} /></td>
+              {hasController && <><td className={cell}>{row.controllerOpening?.toFixed(3) ?? '—'}</td><td className={cell}>{row.controllerClosing?.toFixed(3) ?? '—'}</td>
+              <td className={`${cell} ${differenceClass(row.controllerVariance)}`}>{row.controllerVariance?.toFixed(3) ?? '—'}</td></>}
               <td className={cell}>{formatMoney(row.unpaid)}</td>
             </tr>)}</tbody>
           </table></div> : <p className="text-sm text-outline">No nozzle readings were captured for this shift.</p>}
@@ -86,7 +92,7 @@ export function FuelReport() {
               <thead><tr>{['Tank', 'Book (L)', 'Measured (L)', 'Difference (L)', 'Tolerance'].map((label) => <th key={label} className={headings}>{label}</th>)}</tr></thead>
               <tbody>{tanks.map((tank) => <tr key={tank.id}>
                 <td className={cell}>{tank.code} · {tank.name}</td><td className={cell}>{tank.bookLiters.toFixed(3)}</td>
-                <td className={cell}>{tank.observedLiters?.toFixed(3) ?? 'No reading'}</td><td className={`${cell} ${differenceClass(tank.varianceLiters)}`}>{tank.varianceLiters?.toFixed(3) ?? '—'}</td>
+                <td className={cell}>{tank.observedLiters?.toFixed(3) ?? 'No reading'}</td><td className={cell}><VarianceBar value={tank.varianceLiters ?? null} scale={50} /></td>
                 <td className={cell}>{tank.toleranceLiters.toFixed(3)} L{tank.requiresReview ? ' · Review' : ''}</td>
               </tr>)}</tbody>
             </table></div> : <p className="text-sm text-outline">No active fuel tanks are configured.</p>}
@@ -96,7 +102,7 @@ export function FuelReport() {
             {tillSessions.length ? <div className="overflow-x-auto"><table className="w-full text-left text-sm">
               <thead><tr>{['Till / cashier', 'Cash received', 'Non-cash', 'Expected cash', 'Counted', 'Variance'].map((label) => <th key={label} className={headings}>{label}</th>)}</tr></thead>
               <tbody>{tillSessions.map((till) => <tr key={till.id}>
-                <td className={cell}>{till.tillLabel} · {till.cashier}<span className="block text-xs text-outline">{till.status === 0 ? 'Open' : 'Closed'}</span></td>
+                <td className={cell}>{till.tillLabel} · {till.cashier}<span className="block text-xs text-outline">{isOpen(till.status) ? 'Open' : 'Closed'}</span></td>
                 <td className={cell}>{formatMoney(till.cashPayments)}</td><td className={cell}>{formatMoney(till.nonCashPayments)}</td>
                 <td className={cell}>{formatMoney(till.expectedCash)}</td><td className={cell}>{till.actualCash == null ? '—' : formatMoney(till.actualCash)}</td>
                 <td className={`${cell} ${differenceClass(till.variance)}`}>{till.variance == null ? '—' : formatMoney(till.variance)}</td>
@@ -116,13 +122,13 @@ export function FuelReport() {
           <section className={card}>
             <h2 className="mb-3 font-semibold">Exceptions</h2>
             {exceptions.length ? <div className="divide-y divide-surface-container">{exceptions.map((item) => <div key={item.id} className="py-3 text-sm">
-              <div className="flex justify-between gap-2"><strong>{item.kind}</strong><span>{['Open', 'Approved', 'Rejected', 'Resolved'][item.status] ?? 'Unknown'}</span></div>
+              <div className="flex justify-between gap-2"><strong>{item.kind}</strong><span>{exceptionStatus(item.status)}</span></div>
               <p>{item.description}</p><p className="text-xs text-outline">{item.reason}</p>
             </div>)}</div> : <p className="text-sm text-outline">No fuel exceptions are recorded for this shift.</p>}
           </section>
         </div>
 
-        <section className={card}>
+        {hasController && <section className={card}>
           <h2 className="mb-3 font-semibold">PTS-2 controller events</h2>
           {controllerEvents.length ? <div className="overflow-x-auto"><table className="w-full text-left text-sm">
             <thead><tr>{['Event type', 'Equipment', 'Liters', 'Price / L', 'Amount', 'Device time', 'Received', 'Status'].map((label) => <th key={label} className={headings}>{label}</th>)}</tr></thead>
@@ -132,7 +138,7 @@ export function FuelReport() {
               <td className={cell}>{new Date(event.deviceAt).toLocaleString()}</td><td className={cell}>{new Date(event.receivedAt).toLocaleString()}</td><td className={cell}>{event.processingStatus}</td>
             </tr>)}</tbody>
           </table></div> : <p className="text-sm text-outline">No controller events recorded for this shift.</p>}
-        </section>
+        </section>}
         {snapshot && (followUpEvents.length > 0 || followUpExceptions.length > 0 || outstandingChanged) && <section className={card}>
           <h2 className="mb-2 font-semibold">Activity recorded after close</h2>
           <p className="mb-3 text-sm text-outline">The closing snapshot above is preserved. This section shows later controller recovery, exception review, or settlement changes.</p>

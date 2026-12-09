@@ -86,7 +86,7 @@ export function ProductPicker({
             <Fragment key={o.key}>
               {/* Headings only where categories can be picked; a list of products alone needs none. */}
               {categories.length > 0 && (i === 0 || o.key[0] !== options[i - 1].key[0]) && (
-                <li role="presentation" className="px-3 pt-2 pb-1 text-[11px] font-semibold tracking-wide text-outline uppercase">
+                <li role="presentation" className="px-3 pt-2 pb-1 text-[12px] font-semibold text-on-surface-variant">
                   {o.key[0] === 'c' ? 'Categories' : 'Products'}
                 </li>
               )}

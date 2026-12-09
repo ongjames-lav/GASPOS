@@ -277,8 +277,8 @@ export function Register() {
             {lines.map((line) => (
               <div key={line.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-surface-container py-2">
                 <div className="min-w-0 basis-full sm:flex-1 sm:basis-0">
-                  <div className="truncate text-[14px] font-medium text-on-surface">{line.name}</div>
-                  <div className="truncate text-[12px] text-outline">{line.details || line.sku}</div>
+                  <div className="break-words text-[14px] font-medium text-on-surface">{line.name}</div>
+                  <div className="break-words text-[12px] text-outline">{line.details || line.sku}</div>
                   {line.backorder > 0 && <div className="text-[12px] font-medium text-brand">{line.backorder} waiting for stock</div>}
                 </div>
                 {line.fuelLiters != null ? (

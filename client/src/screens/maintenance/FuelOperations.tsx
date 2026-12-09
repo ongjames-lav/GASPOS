@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { TankGauge } from '../../components/FuelVisuals';
 import { api, errorMessage } from '../../api';
 import { MaintenancePage } from '../../components/MaintenancePage';
 import { Banner, Spinner } from '../../components/ui';
@@ -27,7 +28,9 @@ function useSave(reload: () => void) {
 }
 
 const movementLabel = (kind: number) => ['Opening balance', 'Supplier receipt', 'Fuel dispensed', 'Test draw', 'Return to tank', 'Adjustment', 'Reversal'][kind] ?? `Movement ${kind}`;
-const receiptStatus = (status: number) => ['Draft', 'Approved', 'Cancelled'][status] ?? 'Unknown';
+// The API sends enum names ("Draft"); the number form is kept for older payloads.
+const receiptStatus = (status: number | string) => typeof status === 'string' ? status : ['Draft', 'Approved', 'Cancelled'][status] ?? 'Unknown';
+const isDraftReceipt = (status: number | string) => status === 0 || status === 'Draft';
 
 export function FuelOperations() {
   const { can } = useAuth();
@@ -114,6 +117,16 @@ export function FuelOperations() {
     {writable && <>
       <section className={panel}>
         <div><h2 className="font-semibold">Fuel tanks</h2><p className="mt-1 text-sm text-outline">Set tank capacity, linked fuel grade and variance tolerance. A measured, approved opening balance starts each tank ledger.</p></div>
+        {tanks.length > 0 && <div className="grid gap-3 md:grid-cols-2">
+          {tanks.map((row) => <div key={row.id} className="rounded-2xl border border-outline-variant/60 p-4">
+            <div className="flex items-start justify-between gap-3">
+              <TankGauge code={row.code} name={row.name} grade={row.grade} capacity={row.capacityLiters} book={row.bookLiters} measured={row.lastMeasurement} />
+              <button type="button" className={secondary} onClick={() => setTank({ id: row.id, code: row.code, name: row.name, gradeId: row.gradeId, capacityLiters: row.capacityLiters, varianceToleranceLiters: row.varianceToleranceLiters, active: row.active })}>Edit</button>
+            </div>
+            <p className="mt-3 text-sm text-outline">{row.name}{row.active ? '' : ' · Inactive'} · {row.hasOpeningBalance ? 'Opening balance recorded' : 'Opening balance required'}</p>
+          </div>)}
+        </div>}
+        <h3 className="border-t border-surface-container pt-4 text-sm font-semibold text-on-surface-variant">{tank.id ? `Edit ${tank.code}` : 'Add a tank'}</h3>
         <form className="grid gap-3 md:grid-cols-2" onSubmit={saveTank}>
           <label>Tank code<input className={input} required maxLength={24} value={tank.code} onChange={(event) => setTank({ ...tank, code: event.target.value.toUpperCase() })} placeholder="TANK-01" /></label>
           <label>Tank name<input className={input} required maxLength={80} value={tank.name} onChange={(event) => setTank({ ...tank, name: event.target.value })} placeholder="Main unleaded tank" /></label>
@@ -125,13 +138,6 @@ export function FuelOperations() {
           <label className="flex items-center gap-2"><input type="checkbox" checked={tank.active} onChange={(event) => setTank({ ...tank, active: event.target.checked })} />Active tank</label>
           <button className={`${primary} justify-self-end md:col-span-2`} disabled={mutation.busy}>Save tank</button>
         </form>
-        {tanks.length > 0 && <div className="grid gap-3 md:grid-cols-2">
-          {tanks.map((row) => <div key={row.id} className="rounded-2xl border border-outline-variant/60 p-4">
-            <div className="flex items-start justify-between gap-3"><div><strong>{row.code} · {row.name}</strong><p className="text-sm text-outline">{row.grade} · Capacity {row.capacityLiters.toFixed(3)} L{row.active ? '' : ' · Inactive'}</p></div>
-              <button type="button" className={secondary} onClick={() => setTank({ id: row.id, code: row.code, name: row.name, gradeId: row.gradeId, capacityLiters: row.capacityLiters, varianceToleranceLiters: row.varianceToleranceLiters, active: row.active })}>Edit</button></div>
-            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm"><span>Book stock <strong>{row.bookLiters.toFixed(3)} L</strong></span><span>Last measured <strong>{row.lastMeasurement?.toFixed(3) ?? 'No dip'}{row.lastMeasurement == null ? '' : ' L'}</strong></span><span>{row.hasOpeningBalance ? 'Opening balance recorded' : 'Opening balance required'}</span></div>
-          </div>)}
-        </div>}
       </section>
 
       <div className="grid gap-4 xl:grid-cols-2">
@@ -171,7 +177,7 @@ export function FuelOperations() {
           <div className="divide-y divide-surface-container">
             {data.data?.receipts.map((row) => <div key={row.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
               <span><strong>{row.reference}</strong> · {row.supplier} → {row.tank} · invoice {row.invoicedLiters.toFixed(3)} L / received {row.verifiedLiters.toFixed(3)} L · diff {row.differenceLiters.toFixed(3)} L</span>
-              <span className="flex items-center gap-2">{receiptStatus(row.status)}{row.status === 0 && can('fuel.reconciliation.approve') && <button type="button" className={secondary} disabled={mutation.busy}
+              <span className="flex items-center gap-2">{receiptStatus(row.status)}{isDraftReceipt(row.status) && can('fuel.reconciliation.approve') && <button type="button" className={secondary} disabled={mutation.busy}
                 onClick={() => { const reason = window.prompt('Supervisor approval reason (required for a receiving difference):', row.differenceLiters === 0 ? 'Verified supplier delivery' : ''); if (reason == null) return; void mutation.save(() => api.approveFuelReceipt(row.id, reason)); }}>Approve receipt</button>}</span>
             </div>)}
           </div>
@@ -371,7 +377,7 @@ export function Pts2Monitoring() {
               <option value="">Select manual fuel entry</option>{register.data?.pending.map((delivery) => <option key={delivery.id} value={delivery.id}>#{delivery.id} · {delivery.positionLabel} · {delivery.liters.toFixed(3)} L</option>)}
             </select>}
             {form.decision === 'MatchReceipt' && <select className={input} value={form.receiptId || ''} onChange={(event) => setReview({ ...review, [row.id]: { ...form, receiptId: Number(event.target.value) } })}>
-              <option value="">Select supplier receipt</option>{ops.data?.receipts.filter((receipt) => receipt.status !== 2 && !events.some((event) => event.id !== row.id && event.matchedReceiptId === receipt.id)).map((receipt) => <option key={receipt.id} value={receipt.id}>{receipt.reference} · {receipt.tank} · {receipt.verifiedLiters.toFixed(3)} L</option>)}
+              <option value="">Select supplier receipt</option>{ops.data?.receipts.filter((receipt) => receipt.status !== 2 && receipt.status !== 'Cancelled' && !events.some((event) => event.id !== row.id && event.matchedReceiptId === receipt.id)).map((receipt) => <option key={receipt.id} value={receipt.id}>{receipt.reference} · {receipt.tank} · {receipt.verifiedLiters.toFixed(3)} L</option>)}
             </select>}
             {form.decision === 'Reprocess' && <select className={input} value={form.stationShiftId || ''} onChange={(event) => setReview({ ...review, [row.id]: { ...form, stationShiftId: Number(event.target.value) } })}>
               <option value="">Station shift (use saved link if present)</option>{shifts.data?.map((shift) => <option key={shift.id} value={shift.id}>Shift {shift.id} · {new Date(shift.openedAt).toLocaleString()}</option>)}

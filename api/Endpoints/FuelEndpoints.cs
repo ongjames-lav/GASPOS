@@ -145,7 +145,13 @@ public static class FuelEndpoints
                     OrderNumber = x.Order!.Number, OrderStatus = x.Order.Status,
                     Balance = x.Order.Total - x.Order.Payments.Sum(p => p.Amount),
                 }).ToListAsync(ct);
-            return Results.Ok(new { stationShiftId, shiftId = stationShiftId, tillOpen, positions, pending, assigned });
+            var tanks = await db.FuelTanks.AsNoTracking().Where(t => t.BranchId == branch && t.Active).OrderBy(t => t.Code)
+                .Select(t => new
+                {
+                    t.Id, t.Code, t.Name, Grade = t.Grade.Name, t.CapacityLiters,
+                    BookLiters = db.FuelMovements.Where(m => m.TankId == t.Id).Sum(m => (decimal?)m.QuantityLiters) ?? 0m,
+                }).ToListAsync(ct);
+            return Results.Ok(new { stationShiftId, shiftId = stationShiftId, tillOpen, positions, pending, assigned, tanks });
         });
 
         group.MapPost("/deliveries", async (DeliveryInput req, AppDb db, ClaimsPrincipal user, CancellationToken ct) =>

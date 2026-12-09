@@ -357,7 +357,7 @@ function ProfileDialog({ tenant, onClose, onSaved }: { tenant: TenantRow; onClos
       {!profile && <Spinner label="Loading the profile" />}
       {profile && (
         <>
-          <h3 className="text-[11px] font-semibold uppercase tracking-wide text-outline">Business</h3>
+          <h3 className="text-[13px] font-semibold text-on-surface-variant">Business</h3>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field label="Business name">
               <input value={profile.settings.businessName} onChange={(e) => setSettings({ businessName: e.target.value })} className={fieldClass} />
@@ -391,7 +391,7 @@ function ProfileDialog({ tenant, onClose, onSaved }: { tenant: TenantRow; onClos
             This business may edit its own products and lists (publishing overwrites items with the same SKU or name)
             <input type="checkbox" checked={profile.branchEditsCatalogue} onChange={(e) => setDraft({ ...profile, branchEditsCatalogue: e.target.checked })} className="h-5 w-5 flex-shrink-0 accent-brand" />
           </label>
-          <h3 className="text-[11px] font-semibold uppercase tracking-wide text-outline">Branch and terminal</h3>
+          <h3 className="text-[13px] font-semibold text-on-surface-variant">Branch and terminal</h3>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field label="Branch name">
               <input value={profile.branch.name} onChange={(e) => setBranch({ name: e.target.value })} className={fieldClass} />
@@ -418,7 +418,7 @@ function ProfileDialog({ tenant, onClose, onSaved }: { tenant: TenantRow; onClos
               <input value={profile.branch.serialNumber} onChange={(e) => setBranch({ serialNumber: e.target.value })} className={fieldClass} />
             </Field>
           </div>
-          <h3 className="text-[11px] font-semibold uppercase tracking-wide text-outline">Sign-in area</h3>
+          <h3 className="text-[13px] font-semibold text-on-surface-variant">Sign-in area</h3>
           <Suspense fallback={<Spinner label="Loading the map" />}>
             <GeoPicker
               value={{ enabled: profile.branch.geoEnabled, lat: profile.branch.geoLat, lng: profile.branch.geoLng, radius: profile.branch.geoRadiusM }}

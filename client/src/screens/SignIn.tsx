@@ -50,7 +50,7 @@ export function SignIn() {
           <span className="flex size-12 items-center justify-center rounded-xl bg-brand-tint text-brand">
             <Icon name="local_gas_station" className="text-2xl" />
           </span>
-          <h1 className="mt-4 text-balance text-center font-serif text-2xl">{SYSTEM_NAME}</h1>
+          <h1 className="mt-4 text-balance text-center font-[family-name:var(--font-brand)] text-2xl">{SYSTEM_NAME}</h1>
 
           <div className="mt-4 text-center">
             <h2 className="text-sm font-medium text-outline">Staff sign-in</h2>

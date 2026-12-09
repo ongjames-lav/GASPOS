@@ -257,7 +257,7 @@ public static class Schema
             IF COL_LENGTH('dbo.BusinessSettings', 'MerchandiseEnabled') IS NULL
                 ALTER TABLE dbo.BusinessSettings ADD MerchandiseEnabled bit NOT NULL DEFAULT 1 WITH VALUES;
             IF COL_LENGTH('dbo.BusinessSettings', 'HeadingFont') IS NULL
-                ALTER TABLE dbo.BusinessSettings ADD HeadingFont nvarchar(24) NOT NULL DEFAULT N'playfair' WITH VALUES;
+                ALTER TABLE dbo.BusinessSettings ADD HeadingFont nvarchar(24) NOT NULL DEFAULT N'inter' WITH VALUES;
             IF COL_LENGTH('dbo.BusinessSettings', 'InterfaceFont') IS NULL
                 ALTER TABLE dbo.BusinessSettings ADD InterfaceFont nvarchar(24) NOT NULL DEFAULT N'inter' WITH VALUES;
 

@@ -88,7 +88,7 @@ function SidePanel() {
         className="mb-3 flex h-12 items-center justify-center overflow-hidden"
       >
         {collapsed && <Icon name="local_gas_station" className="hidden text-[26px] text-brand lg:inline-block" />}
-        <span className={`font-serif text-[26px] leading-none tracking-tight text-on-surface ${label}`}>{SYSTEM_NAME}</span>
+        <span className={`font-[family-name:var(--font-brand)] text-[26px] leading-none tracking-tight text-on-surface ${label}`}>{SYSTEM_NAME}</span>
       </button>
 
       {(() => {
