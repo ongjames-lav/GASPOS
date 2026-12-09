@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { api } from '../api';
-import { setMoneyFormat } from '../format';
+import { setBusinessZone, setMoneyFormat } from '../format';
 import { fontStack } from '../typography';
 import type { Settings } from '../types';
 
@@ -16,8 +16,8 @@ const FALLBACK: Settings = {
   phone: '',
   currencyCode: '',
   currencySymbol: '',
-  locale: 'en-US',
-  timeZone: 'UTC',
+  locale: 'en-PH',
+  timeZone: 'Asia/Manila',
   pricesIncludeTax: true,
   taxLabel: 'Tax',
   receiptHeader: '',
@@ -59,6 +59,7 @@ function stored(): Settings | null {
 /** Applies what the whole app reads without a hook: the money format and the brand colour tokens. */
 function apply(settings: Settings) {
   setMoneyFormat(settings.currencySymbol, settings.locale);
+  setBusinessZone(settings.timeZone);
   const root = document.documentElement.style;
   root.setProperty('--font-serif', fontStack(settings.headingFont, 'inter'));
   root.setProperty('--font-sans', fontStack(settings.interfaceFont, 'inter'));

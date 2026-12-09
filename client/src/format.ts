@@ -1,4 +1,15 @@
 let symbol = '';
+/** The business's time zone (Maintenance -> Business profile); times show on its clock, not the computer's. */
+let zone = 'Asia/Manila';
+
+export function setBusinessZone(id: string) {
+  try {
+    new Intl.DateTimeFormat('en', { timeZone: id });
+    zone = id;
+  } catch {
+    // An unknown zone keeps the previous one.
+  }
+}
 let withDecimals = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 let withPriceDecimals = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 3 });
 let withoutDecimals = new Intl.NumberFormat('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
@@ -44,12 +55,16 @@ export function relativeTime(iso: string): string {
 
 /** 22 Oct 2026 */
 export const dateOnly = (iso: string): string =>
-  new Date(iso).toLocaleDateString('en-PH', { day: '2-digit', month: 'short', year: 'numeric' });
+  new Date(iso).toLocaleDateString('en-PH', { day: '2-digit', month: 'short', year: 'numeric', timeZone: zone });
+
+/** 9 Dec 2026, 9:33 AM on the business's clock; for lists that show a full timestamp. */
+export const dateTime = (iso: string): string =>
+  new Date(iso).toLocaleString('en-PH', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true, timeZone: zone });
 
 /** Today, 14:38 */
 export const dayAndTime = (iso: string): string => {
   const date = new Date(iso);
-  const time = date.toLocaleTimeString('en-PH', { hour: '2-digit', minute: '2-digit', hour12: false });
+  const time = date.toLocaleTimeString('en-PH', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: zone });
 
   return `${isToday(date) ? 'Today' : dateOnly(iso)}, ${time}`;
 };
@@ -57,19 +72,16 @@ export const dayAndTime = (iso: string): string => {
 /** 2:38 PM, or "Oct 26, 2:38 PM" when it was not today. */
 export const clockTime = (iso: string): string => {
   const date = new Date(iso);
-  const time = date.toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit', hour12: true }).toUpperCase();
+  const time = date.toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: zone }).toUpperCase();
 
-  return isToday(date) ? time : `${date.toLocaleDateString('en-PH', { month: 'short', day: 'numeric' })}, ${time}`;
+  return isToday(date) ? time : `${date.toLocaleDateString('en-PH', { month: 'short', day: 'numeric', timeZone: zone })}, ${time}`;
 };
 
 function isToday(date: Date): boolean {
-  const now = new Date();
+  // en-CA writes the day as 2026-12-09, in the business's zone for both sides.
+  const day = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: zone });
 
-  return (
-    date.getDate() === now.getDate() &&
-    date.getMonth() === now.getMonth() &&
-    date.getFullYear() === now.getFullYear()
-  );
+  return day(date) === day(new Date());
 }
 
 /** Human label for a status or channel token, e.g. SentToCashier -> "Sent to cashier". */

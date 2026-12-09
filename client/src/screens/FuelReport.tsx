@@ -7,7 +7,7 @@ import { api } from '../api';
 import { AppHeader } from '../components/AppHeader';
 import { Banner, Spinner } from '../components/ui';
 import { useAsync } from '../hooks';
-import { formatMoney } from '../format';
+import { dateTime, formatMoney } from '../format';
 import type { FuelException, FuelOutstanding, FuelReconciliation, PtsControllerEvent } from '../fuelTypes';
 
 const card = 'panel p-5 sm:p-6';
@@ -71,9 +71,9 @@ export function FuelReport() {
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <label>Station shift <select className="field-control h-11" value={data.shift.id}
               onChange={(event) => setShiftId(Number(event.target.value))}>
-              {data.recent.map((shift) => <option key={shift.id} value={shift.id}>Shift {shift.id} · {shift.closedAt ? 'Closed' : 'Open'} · {new Date(shift.openedAt).toLocaleString()}</option>)}
+              {data.recent.map((shift) => <option key={shift.id} value={shift.id}>Shift {shift.id} · {shift.closedAt ? 'Closed' : 'Open'} · {dateTime(shift.openedAt)}</option>)}
             </select></label>
-            <span className="text-sm text-outline">{data.shift.closedAt ? `Closed ${new Date(data.shift.closedAt).toLocaleString()}` : 'Currently open'}{data.shift.closingReason ? ` · ${data.shift.closingReason}` : ''}</span>
+            <span className="text-sm text-outline">{data.shift.closedAt ? `Closed ${dateTime(data.shift.closedAt)}` : 'Currently open'}{data.shift.closingReason ? ` · ${data.shift.closingReason}` : ''}</span>
           </div>
           {rows.length > 1 && <div className="mb-4 grid gap-4 xl:grid-cols-2">
             <BarChart title="Liters dispensed by pump" format={liters} bars={rows.map((r) => ({ label: r.positionLabel, value: r.recorded }))} />
@@ -142,7 +142,7 @@ export function FuelReport() {
             <tbody>{controllerEvents.map((event) => <tr key={event.id}>
               <td className={cell}>{event.eventType}</td><td className={cell}>{event.equipmentKey}</td><td className={cell}>{event.liters?.toFixed(3) ?? '—'}</td>
               <td className={cell}>{event.pricePerLiter == null ? '—' : formatMoney(event.pricePerLiter)}</td><td className={cell}>{event.amount == null ? '—' : formatMoney(event.amount)}</td>
-              <td className={cell}>{new Date(event.deviceAt).toLocaleString()}</td><td className={cell}>{new Date(event.receivedAt).toLocaleString()}</td><td className={cell}>{event.processingStatus}</td>
+              <td className={cell}>{dateTime(event.deviceAt)}</td><td className={cell}>{dateTime(event.receivedAt)}</td><td className={cell}>{event.processingStatus}</td>
             </tr>)}</tbody>
           </table></div> : <p className="text-sm text-outline">No controller events recorded for this shift.</p>}
         </section>}
@@ -154,7 +154,7 @@ export function FuelReport() {
             {liveOutstandingFuel.length ? <span> Current open balances: {liveOutstandingFuel.map((item) => `${item.orderNumber ? `Sale ${item.orderNumber}` : item.positionLabel ?? 'Fuel'} ${formatMoney(item.balance)}`).join(' · ')}.</span> : <span> No fuel or sale balance remains open for this shift.</span>}
           </div>}
           {followUpExceptions.map((item) => <div key={item.id} className="border-t border-surface-container py-2 text-sm"><strong>{item.kind}</strong> · {item.description}<p className="text-xs text-outline">{item.reason}</p></div>)}
-          {followUpEvents.map((event) => <div key={event.id} className="border-t border-surface-container py-2 text-sm"><strong>{event.eventType}</strong> · {event.equipmentKey} · {event.processingStatus}<p className="text-xs text-outline">Device {new Date(event.deviceAt).toLocaleString()} · received {new Date(event.receivedAt).toLocaleString()}</p></div>)}
+          {followUpEvents.map((event) => <div key={event.id} className="border-t border-surface-container py-2 text-sm"><strong>{event.eventType}</strong> · {event.equipmentKey} · {event.processingStatus}<p className="text-xs text-outline">Device {dateTime(event.deviceAt)} · received {dateTime(event.receivedAt)}</p></div>)}
         </section>}
       </> : <section className={card}><p>No station shifts have been opened.</p></section>)}
     </main>

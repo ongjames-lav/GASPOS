@@ -3,7 +3,7 @@ import { TankGauge } from '../../components/FuelVisuals';
 import { api, errorMessage } from '../../api';
 import { MaintenancePage } from '../../components/MaintenancePage';
 import { Banner, Spinner } from '../../components/ui';
-import { formatMoney } from '../../format';
+import { dateTime, formatMoney } from '../../format';
 import { useAsync } from '../../hooks';
 import { randomId } from '../../paths';
 import { useAuth } from '../../state/auth';
@@ -199,7 +199,7 @@ export function FuelOperations() {
             <button className={`${primary} justify-self-end sm:col-span-2`} disabled={mutation.busy || !dip.tankId}>Record measurement</button>
           </form>
           <div className="divide-y divide-surface-container">
-            {data.data?.measurements.slice(0, 12).map((row) => <div key={row.id} className="flex justify-between gap-3 py-2 text-sm"><span>Tank {row.tankId} · {row.source === 0 ? 'Manual dip' : 'PTS-2 gauge'} · {new Date(row.measuredAt).toLocaleString()}</span><strong>{row.observedLiters.toFixed(3)} L</strong></div>)}
+            {data.data?.measurements.slice(0, 12).map((row) => <div key={row.id} className="flex justify-between gap-3 py-2 text-sm"><span>Tank {row.tankId} · {row.source === 0 ? 'Manual dip' : 'PTS-2 gauge'} · {dateTime(row.measuredAt)}</span><strong>{row.observedLiters.toFixed(3)} L</strong></div>)}
           </div>
         </section>
         <section className={panel}>
@@ -261,7 +261,7 @@ export function FuelOperations() {
         {!data.data?.exceptions.length && <p className="text-sm text-outline">No open fuel exceptions.</p>}
         <h3 className="pt-3 font-semibold">Recent price history</h3>
         <div className="divide-y divide-surface-container">{data.data?.prices.slice(0, 20).map((row) => <div key={row.id} className="flex justify-between gap-3 py-2 text-sm">
-          <span>Grade {row.gradeId} · {new Date(row.effectiveAt).toLocaleString()} · {row.reason ?? 'Price update'}</span><strong>{formatMoney(row.pricePerLiter)}/L</strong>
+          <span>Grade {row.gradeId} · {dateTime(row.effectiveAt)} · {row.reason ?? 'Price update'}</span><strong>{formatMoney(row.pricePerLiter)}/L</strong>
         </div>)}</div>
       </section>}
   </MaintenancePage>;
@@ -330,7 +330,7 @@ export function Pts2Monitoring() {
       <div className="grid gap-3 md:grid-cols-2">
         {controllers.map((controller) => <div key={controller.id} className="rounded-2xl border border-outline-variant/60 p-4">
           <button type="button" className="w-full text-left" onClick={() => setControllerId(controller.id)}><strong>{controller.controllerCode}</strong><span className="ml-2 rounded-full bg-brand-tint px-2 py-1 text-xs text-brand">{controller.active ? 'Active' : 'Disabled'}</span>
-            <span className="mt-1 block text-sm text-outline">{controller.adapterVersion} · Last seen {controller.lastSeenAt ? new Date(controller.lastSeenAt).toLocaleString() : 'Never'}</span></button>
+            <span className="mt-1 block text-sm text-outline">{controller.adapterVersion} · Last seen {controller.lastSeenAt ? dateTime(controller.lastSeenAt) : 'Never'}</span></button>
           <div className="mt-3 divide-y divide-surface-container">{controller.mappings.map((mapping) => <div key={mapping.id} className="py-2 text-sm">{mapping.equipmentKey} · {mapping.equipmentType} · {mapping.positionId ? positions.find((row) => row.id === mapping.positionId)?.label : tanks.find((row) => row.id === mapping.tankId)?.name ?? 'No mapped endpoint'}</div>)}</div>
         </div>)}
       </div>
@@ -367,7 +367,7 @@ export function Pts2Monitoring() {
         return <div key={row.id} className="grid gap-3 rounded-2xl border border-outline-variant/60 p-4 xl:grid-cols-[1fr_430px]">
           <div><div className="flex flex-wrap items-center gap-2"><strong>{row.eventType}</strong><span className="rounded-full bg-brand-tint px-2 py-1 text-xs text-brand">{row.processingStatus}</span></div>
             <p className="mt-1 text-sm">{row.equipmentKey} · {row.liters?.toFixed(3) ?? row.cumulativeLiters?.toFixed(3) ?? '—'} L · {row.pricePerLiter == null ? '—' : `${formatMoney(row.pricePerLiter)}/L`}</p>
-            <p className="text-xs text-outline">Device {new Date(row.deviceAt).toLocaleString()} · Received {new Date(row.receivedAt).toLocaleString()} · Event {row.eventKey}</p>
+            <p className="text-xs text-outline">Device {dateTime(row.deviceAt)} · Received {dateTime(row.receivedAt)} · Event {row.eventKey}</p>
           </div>
           {reviewer && actionable && <div className="grid gap-2">
             <div className="grid grid-cols-2 gap-2"><select className={input} value={form.decision} onChange={(event) => setReview({ ...review, [row.id]: { ...form, decision: event.target.value } })}>
@@ -380,7 +380,7 @@ export function Pts2Monitoring() {
               <option value="">Select supplier receipt</option>{ops.data?.receipts.filter((receipt) => receipt.status !== 2 && receipt.status !== 'Cancelled' && !events.some((event) => event.id !== row.id && event.matchedReceiptId === receipt.id)).map((receipt) => <option key={receipt.id} value={receipt.id}>{receipt.reference} · {receipt.tank} · {receipt.verifiedLiters.toFixed(3)} L</option>)}
             </select>}
             {form.decision === 'Reprocess' && <select className={input} value={form.stationShiftId || ''} onChange={(event) => setReview({ ...review, [row.id]: { ...form, stationShiftId: Number(event.target.value) } })}>
-              <option value="">Station shift (use saved link if present)</option>{shifts.data?.map((shift) => <option key={shift.id} value={shift.id}>Shift {shift.id} · {new Date(shift.openedAt).toLocaleString()}</option>)}
+              <option value="">Station shift (use saved link if present)</option>{shifts.data?.map((shift) => <option key={shift.id} value={shift.id}>Shift {shift.id} · {dateTime(shift.openedAt)}</option>)}
             </select>}
             <button type="button" className={`${secondary} justify-self-end`} disabled={mutation.busy || !form.reason.trim()} onClick={() => reviewEvent(row.id)}>Record supervisor review</button>
           </div>}

@@ -1,14 +1,15 @@
 import { useMemo, useState } from 'react';
 import { errorMessage } from '../api';
 import { useAsync } from '../hooks';
+import { dateOnly } from '../format';
 import type { LicenseSeat, StaffLicense } from '../types';
 import { actionClass } from './FormPage';
 import { Banner, Spinner } from './ui';
 
-const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+const day = dateOnly;
 
 export function licenseLabel(license: StaffLicense) {
-  const expiry = license.expiresAt && new Date(license.expiresAt).toLocaleDateString();
+  const expiry = license.expiresAt && dateOnly(license.expiresAt);
   return [license.status, license.seatCode, expiry && `Expires ${expiry}`].filter(Boolean).join(' · ');
 }
 

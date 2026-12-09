@@ -2,6 +2,10 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { BASE } from './paths';
+// Fonts ship with the app, so the icons and type never depend on a connection.
+import '@fontsource-variable/overpass';
+import '@fontsource-variable/playfair-display';
+import '@fontsource-variable/material-symbols-outlined/fill.css';
 import './theme.css';
 
 const container = document.getElementById('root');
