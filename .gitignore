@@ -1,0 +1,11 @@
+node_modules/
+bin/
+obj/
+dist/
+*.log
+*.sqlite*
+*.bak
+# runtime data, backups, build output and sign-in notes stay out of git
+data/*
+!data/Seed-GasStationDemo.sql
+.dotnet/

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f3">
+  <title>Gas Station POS</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="identity">
+      <span class="brand-icon" aria-hidden="true"><i class="pump-glyph"></i></span>
+      <div><strong>Gas Station POS</strong><span>Station 01 · Register 01</span></div>
+    </div>
+    <nav class="nav" aria-label="Station">
+      <button type="button" data-view="register">Register</button>
+      <button type="button" data-view="transactions">Transactions</button>
+      <button type="button" data-view="shift">Shift report</button>
+    </nav>
+    <div class="header-actions">
+      <span class="connection" id="connection"><i></i> Connecting</span>
+      <button type="button" class="button secondary" id="shift-action" data-action="open-shift" disabled>Open shift</button>
+    </div>
+  </header>
+  <main class="main">
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <div id="screen"><p class="loading">Loading station register…</p></div>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="print-area" aria-hidden="true"></div>
+</body>
+</html>
