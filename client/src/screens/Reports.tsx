@@ -918,7 +918,7 @@ function PeriodComparison({ now, before, range }: { now: SalesReport; before: Sa
         Compared with the previous period
         <span className="flex items-center gap-3 text-[12px] font-normal text-on-surface-variant">
           <span className="flex items-center gap-1"><span aria-hidden className="h-2.5 w-2.5 rounded-sm bg-brand" />This period</span>
-          <span className="flex items-center gap-1"><span aria-hidden className="h-2.5 w-2.5 rounded-sm bg-outline-variant" />{range.from} to {range.to}</span>
+          <span className="flex items-center gap-1"><span aria-hidden className="h-2.5 w-2.5 rounded-sm bg-outline" />{range.from} to {range.to}</span>
         </span>
       </figcaption>
       <div className="space-y-4">
@@ -930,7 +930,7 @@ function PeriodComparison({ now, before, range }: { now: SalesReport; before: Sa
             <div key={row.label} className="grid grid-cols-[110px_minmax(0,1fr)_72px] items-center gap-3 text-[14px]">
               <span className="font-semibold text-on-surface">{row.label}</span>
               <div className="space-y-1">
-                {[{ v: row.now, c: 'bg-brand' }, { v: row.before, c: 'bg-outline-variant' }].map(({ v, c }) => (
+                {[{ v: row.now, c: 'bg-brand' }, { v: row.before, c: 'bg-outline' }].map(({ v, c }) => (
                   <div key={c} className="flex items-center gap-2">
                     <div className={`h-2.5 rounded-r-[4px] ${c}`} style={{ width: `${Math.max(0, (v / top) * 100)}%`, minWidth: v > 0 ? 2 : 0 }} />
                     <span className="tnum text-[12px] text-on-surface-variant">{fmt(v)}</span>

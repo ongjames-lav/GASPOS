@@ -209,7 +209,7 @@ function PriceList({ canGroups }: { canGroups: boolean }) {
               setPage(1);
             }}
             aria-label="Category"
-            className="h-12 rounded-xl bg-white px-3 text-[14px] text-on-surface shadow-sm outline-none"
+            className="field-control h-12"
           >
             <option value="">All categories</option>
             {categories.data?.map((c) => (

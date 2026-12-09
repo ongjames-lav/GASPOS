@@ -126,6 +126,12 @@
     outline-offset: 2px;
   }
 
+  /* A bare input inside a styled wrapper (search boxes) has no outline of its own: the wrapper shows the focus instead. */
+  *:has(> input.border-0:focus-visible) {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
   /*
    * Declared here rather than relying on Google's stylesheet: the icons need the family
    * even if that request is slow or blocked, and `font-size` must stay overridable by
@@ -150,7 +156,7 @@
 
 /* One text field for the whole app: inputs, selects and text areas share border, radius, focus and disabled states. */
 @utility field-control {
-  border: 1px solid #9aa0a4;
+  border: 1px solid #80868b;
   border-radius: var(--radius-xl);
   background-color: #fff;
   padding-inline: 12px;
@@ -285,18 +291,30 @@
 
 @utility animate-shake {
   animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 }
 
 @utility animate-sheet-up {
   animation: sheet-up 0.22s ease-out both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 }
 
 @utility animate-drawer-in {
   animation: drawer-in 0.22s ease-out both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 }
 
 @utility animate-pop-in {
   animation: pop-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 }
 
 /* The quotation is one A4 sheet; the app chrome is hidden with Tailwind's print: variants. */

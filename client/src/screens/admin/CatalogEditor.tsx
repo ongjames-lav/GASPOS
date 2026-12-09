@@ -411,13 +411,13 @@ function ProductPanel({
         <div className="flex flex-col gap-2 rounded-2xl bg-white p-3">
           <div className="flex flex-wrap items-center gap-2 text-[13px]">
             <span className="font-medium text-on-surface">{picked.length} of {rows.length} branches selected</span>
-            <button type="button" onClick={() => setPicked(rows.map((r) => r.branchId))} className="h-9 rounded-lg px-3 font-medium text-brand hover:bg-brand-tint">
+            <button type="button" onClick={() => setPicked(rows.map((r) => r.branchId))} className="h-11 rounded-lg px-3 font-medium text-brand hover:bg-brand-tint">
               Select all
             </button>
-            <button type="button" onClick={() => setPicked(rows.filter((r) => r.quantity > 0).map((r) => r.branchId))} className="h-9 rounded-lg px-3 font-medium text-brand hover:bg-brand-tint">
+            <button type="button" onClick={() => setPicked(rows.filter((r) => r.quantity > 0).map((r) => r.branchId))} className="h-11 rounded-lg px-3 font-medium text-brand hover:bg-brand-tint">
               Only branches with stock
             </button>
-            <button type="button" onClick={() => setPicked([])} className="h-9 rounded-lg px-3 font-medium text-on-surface-variant hover:bg-surface-container-low">
+            <button type="button" onClick={() => setPicked([])} className="h-11 rounded-lg px-3 font-medium text-on-surface-variant hover:bg-surface-container-low">
               None
             </button>
           </div>

@@ -139,7 +139,7 @@ function BusinessList({
           onChange={(e) => setTerm(e.target.value)}
           placeholder="Find a business"
           aria-label="Find a business"
-          className="h-12 rounded-xl bg-surface-container-low px-3 text-[15px] outline-none"
+          className="field-control h-12"
         />
       )}
       <div className="flex max-h-[50vh] flex-col gap-1 overflow-y-auto" role="listbox" aria-label="Business">

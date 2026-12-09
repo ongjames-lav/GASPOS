@@ -232,7 +232,7 @@ function Adder({
         <div className="flex flex-col gap-2 rounded-2xl bg-surface-container-low p-3">
           <div className="flex items-center justify-between gap-2 text-[14px]">
             <span className="min-w-0 truncate font-medium text-on-surface">{chosen ? chosen.name : `All ${choice.category}`}</span>
-            <button type="button" onClick={() => pick(NOTHING)} aria-label="Clear the choice" className="flex h-9 w-9 items-center justify-center rounded-full text-outline hover:bg-surface-container">
+            <button type="button" onClick={() => pick(NOTHING)} aria-label="Clear the choice" className="flex h-11 w-11 items-center justify-center rounded-full text-outline hover:bg-surface-container">
               <Icon name="close" className="text-[18px]" />
             </button>
           </div>

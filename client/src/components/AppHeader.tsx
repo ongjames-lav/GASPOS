@@ -11,6 +11,14 @@ export function AppHeader({ search, onSearch }: { search?: string; onSearch?: (t
 
   return (
     <header className="sticky top-0 z-40 bg-sign text-sign-ink">
+      <a href="#main" onClick={(event) => {
+        event.preventDefault();
+        const main = document.querySelector('main');
+        main?.setAttribute('tabindex', '-1');
+        main?.focus();
+      }} className="absolute left-3 top-2 z-50 -translate-y-16 rounded-lg bg-white px-4 py-2 text-sm font-bold text-on-surface focus:translate-y-0">
+        Skip to content
+      </a>
       <div className="flex h-14 min-w-0 items-center gap-3 px-3 sm:px-6 md:h-16">
         <button type="button" onClick={() => openMenu(true)} aria-label="Open station menu"
           className="flex size-11 shrink-0 items-center justify-center rounded-xl hover:bg-sign-high lg:hidden">

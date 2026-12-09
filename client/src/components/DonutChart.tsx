@@ -4,7 +4,7 @@ export interface Slice {
 }
 
 /** Colours that stay apart from each other and keep 3:1 against white; the first is the brand's own. */
-const PALETTE = ['var(--color-brand)', '#c98a00', '#2c5f95', '#a3402b', '#6a4a8a', '#1f7070', '#55626f'];
+const PALETTE = ['var(--color-brand)', '#a46c00', '#2c5f95', '#a3402b', '#6a4a8a', '#1f7070', '#55626f'];
 const MAX_SLICES = 6;
 const R = 15.9155; // circumference 100, so a slice's length is its percentage
 

@@ -55,7 +55,7 @@ export function ReadyNotifier() {
             <span className="block text-[15px] font-semibold">{number} is ready</span>
             <span className="block text-[12px] opacity-90">The stock room picked every item.</span>
           </button>
-          <button type="button" onClick={() => setReady((current) => current.filter((n) => n !== number))} aria-label="Dismiss" className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-white/15">
+          <button type="button" onClick={() => setReady((current) => current.filter((n) => n !== number))} aria-label="Dismiss" className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/15">
             <Icon name="close" className="text-[18px]" />
           </button>
         </div>

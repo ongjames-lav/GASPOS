@@ -13,7 +13,7 @@ import type { DocumentRow, ShiftRow } from '../types';
 type Tab = 'register' | 'reading';
 type Type = 'all' | 'si' | 'dr';
 
-const dateField = 'h-12 rounded-xl bg-white px-3 text-[14px] text-on-surface shadow-sm outline-none';
+const dateField = 'field-control h-12';
 
 /** Sales invoices and delivery receipts side by side, for the manager. Internal: it changes no BIR report or reading. */
 export function InternalReports() {

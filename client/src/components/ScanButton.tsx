@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../state/auth';
 import { Icon } from './ui';
+import { useFocusTrap } from './useFocusTrap';
 
 /** What the API's Sku column holds; anything else on a tag (a URL, a long string) is not ours. */
 // Real SKUs carry spaces and a few marks ("IA 0136-1.2", "IA 9197-2 500+700", "960×660"); a URL still fails on ":" and "/".
@@ -48,6 +49,8 @@ function ScanOverlay({ formats, label, onClose, onSku }: { formats: string[]; la
   const { mode } = useAuth();
   const client = mode === 'client';
   const videoRef = useRef<HTMLVideoElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef);
   const callbacks = useRef({ onClose, onSku });
   callbacks.current = { onClose, onSku };
   const [message, setMessage] = useState<string | null>(null);
@@ -120,7 +123,7 @@ function ScanOverlay({ formats, label, onClose, onSku }: { formats: string[]; la
   }, []);
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={label} className="fixed inset-0 z-[60] flex flex-col bg-black">
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={label} className="fixed inset-0 z-[60] flex flex-col bg-black">
       <video ref={videoRef} muted playsInline className="absolute inset-0 h-full w-full object-cover" />
 
       <div className="relative flex items-center justify-between p-4">

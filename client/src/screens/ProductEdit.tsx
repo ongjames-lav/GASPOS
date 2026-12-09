@@ -262,7 +262,7 @@ function PhotoField({ imageUrl, pending, onPick, onRemove }: { imageUrl: string;
         />
       </label>
       {src && (
-        <button type="button" onClick={onRemove} className="h-9 text-[12px] font-medium text-outline hover:text-on-surface">
+        <button type="button" onClick={onRemove} className="h-11 text-[12px] font-medium text-outline hover:text-on-surface">
           Remove photo
         </button>
       )}

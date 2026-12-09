@@ -211,7 +211,7 @@ export function Register() {
               onChange={(event) => setTerm(event.target.value)}
               placeholder="Search"
               aria-label="Search products"
-              className="h-12 w-full rounded-xl bg-white px-3 text-[15px] shadow-sm outline-none placeholder:text-outline sm:h-[52px] sm:w-[220px]"
+              className="field-control h-12 w-full sm:h-[52px] sm:w-[220px]"
             />
           </div>
 
