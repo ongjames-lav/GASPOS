@@ -9,6 +9,7 @@ import { savePeriod, savedPeriod } from '../period';
 import { formatMoney } from '../format';
 import { AppHeader } from '../components/AppHeader';
 import { BarChart, type Bar } from '../components/BarChart';
+import { DonutChart, type Slice } from '../components/DonutChart';
 import { Banner, EmptyState, Icon, Spinner } from '../components/ui';
 import { useSettings } from '../state/settings';
 import type { SalesFigures, SalesReport, Settings, ShiftRow, ZRow } from '../types';
@@ -41,7 +42,9 @@ interface Report {
   /** The book's columns depend on which book (SC, PWD ...) is chosen. */
   columnsFor?: (code: string) => Column[];
   /** A bar chart of one column over the rows, drawn above the table (columns for an ordered axis like hours). */
-  chart?: { title: string; label: string; value: string; columns?: boolean; top?: number };
+  chart?: { title: string; label: string; value: string; columns?: boolean; top?: number; count?: boolean };
+  /** A ring of each group's share of one column; `group` sums rows that share a value (products by category). */
+  donut?: { title: string; group: string; value?: string; count?: boolean };
 }
 
 const people: Column[] = [
@@ -65,11 +68,13 @@ const SALES: Report[] = [
     key: 'associates', label: 'By associate', icon: 'badge', input: 'period', path: 'associates',
     columns: [{ label: 'Sold by', key: 'name' }, { label: 'Units', key: 'units' }, ...people],
     chart: { title: 'Sales by associate', label: 'name', value: 'sales' },
+    donut: { title: 'Share of sales by associate', group: 'name', value: 'sales' },
   },
   {
     key: 'branches', label: 'By branch', icon: 'store', input: 'period', path: 'branches',
     columns: [{ label: 'Branch', key: 'branch' }, ...people],
     chart: { title: 'Sales by branch', label: 'branch', value: 'sales' },
+    donut: { title: 'Share of sales by branch', group: 'branch', value: 'sales' },
   },
   {
     key: 'products', label: 'By product', icon: 'category', input: 'period', path: 'products',
@@ -87,6 +92,7 @@ const SALES: Report[] = [
       { label: 'Margin %', key: 'marginPercent' },
     ],
     chart: { title: 'Top 10 products by sales', label: 'name', value: 'sales', top: 10 },
+    donut: { title: 'Sales by category', group: 'category', value: 'sales' },
   },
   {
     key: 'hours', label: 'By hour', icon: 'schedule', input: 'period', path: 'hours',
@@ -107,6 +113,7 @@ const SALES: Report[] = [
       { label: 'Given away', key: 'saving', kind: 'money' },
     ],
     chart: { title: 'Savings given by promotion', label: 'name', value: 'saving' },
+    donut: { title: 'Share of savings by promotion', group: 'name', value: 'saving' },
   },
 ];
 
@@ -143,6 +150,7 @@ function bookColumns(code: string): Column[] {
 const BIR: Report[] = [
   {
     key: 'invoices', label: 'Sales invoices', icon: 'description', input: 'period', path: 'invoices', newestFirst: true,
+    donut: { title: 'Sales by payment method', group: 'tenders', value: 'total' },
     columns: [
       { label: 'Invoice no.', key: 'invoice' },
       { label: 'Paid', key: 'paidAt', kind: 'when' },
@@ -164,6 +172,7 @@ const BIR: Report[] = [
   },
   {
     key: 'bir', label: 'BIR sales summary', icon: 'account_balance', input: 'period', path: 'bir', newestFirst: true,
+    chart: { title: 'Gross sales per day', label: 'businessDate', value: 'gross', columns: true },
     fixedCodes: ['SC', 'PWD', 'NAAC', 'MOV', 'SP'],
     columns: [
       { label: 'Date', key: 'businessDate', kind: 'date' },
@@ -197,6 +206,7 @@ const BIR: Report[] = [
   },
   {
     key: 'daily', label: 'Daily sales summary', icon: 'event_note', input: 'period', path: 'daily', newestFirst: true,
+    chart: { title: 'Total sales per day', label: 'date', value: 'totalSales', columns: true },
     columns: [
       { label: 'Date', key: 'date' },
       { label: 'Invoice no.', key: 'invoice' },
@@ -306,6 +316,7 @@ const BIR: Report[] = [
   },
   {
     key: 'voids', label: 'Voids', icon: 'block', input: 'period', path: 'voids', newestFirst: true,
+    donut: { title: 'Voided amount by reason', group: 'reason', value: 'total' },
     columns: [
       { label: 'Date', key: 'voidedAt', kind: 'when' },
       { label: 'Void no.', key: 'voidNo' },
@@ -326,6 +337,7 @@ const BIR: Report[] = [
   },
   {
     key: 'cancels', label: 'Cancels', icon: 'cancel', input: 'period', path: 'cancels', newestFirst: true,
+    donut: { title: 'Cancelled amount by person', group: 'by', value: 'total' },
     columns: [
       { label: 'Date', key: 'cancelledAt', kind: 'when' },
       { label: 'Cancel no.', key: 'cancelNo' },
@@ -339,6 +351,7 @@ const BIR: Report[] = [
   },
   {
     key: 'returns', label: 'Returns', icon: 'assignment_return', input: 'period', path: 'returns', newestFirst: true,
+    donut: { title: 'Refunds by resolution', group: 'resolution', value: 'refund' },
     columns: [
       { label: 'Return', key: 'number' },
       { label: 'Receipt', key: 'receipt' },
@@ -354,6 +367,7 @@ const BIR: Report[] = [
 const STOCK: Report[] = [
   {
     key: 'low-stock', label: 'Low stock', icon: 'production_quantity_limits', input: 'threshold', path: 'stock/low',
+    donut: { title: 'Low-stock items by category', group: 'category', count: true },
     columns: [
       { label: 'SKU', key: 'sku' },
       { label: 'Product', key: 'name' },
@@ -365,6 +379,7 @@ const STOCK: Report[] = [
   },
   {
     key: 'over-stock', label: 'Over maximum', icon: 'inventory', input: 'none', path: 'stock/over',
+    donut: { title: 'Over-stock items by category', group: 'category', count: true },
     columns: [
       { label: 'SKU', key: 'sku' },
       { label: 'Product', key: 'name' },
@@ -377,6 +392,8 @@ const STOCK: Report[] = [
   },
   {
     key: 'slow-moving', label: 'Slow moving', icon: 'hourglass_bottom', input: 'lookback', path: 'stock/slow',
+    chart: { title: 'Top 10 idle stock by cost', label: 'name', value: 'stockValue', top: 10 },
+    donut: { title: 'Idle stock cost by category', group: 'category', value: 'stockValue' },
     columns: [
       { label: 'SKU', key: 'sku' },
       { label: 'Product', key: 'name' },
@@ -389,6 +406,7 @@ const STOCK: Report[] = [
   },
   {
     key: 'transfers', label: 'Stock transfers', icon: 'swap_horiz', input: 'period', path: 'stock/transfers',
+    donut: { title: 'Transfers by status', group: 'status', count: true },
     columns: [
       { label: 'Number', key: 'number' },
       { label: 'From', key: 'from' },
@@ -403,6 +421,7 @@ const STOCK: Report[] = [
   },
   {
     key: 'movements', label: 'Stock movements', icon: 'swap_vert', input: 'period', path: 'stock/movements',
+    donut: { title: 'Movements by kind', group: 'kind', count: true },
     columns: [
       { label: 'When', key: 'at', kind: 'when' },
       { label: 'Kind', key: 'kind' },
@@ -539,8 +558,8 @@ export function Reports() {
       <div className="print:hidden">
         <AppHeader />
       </div>
-      <main className="mx-auto grid w-full max-w-[1400px] flex-1 grid-cols-1 items-start gap-4 px-6 py-5 print:block print:p-0 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-6">
-        <CollapsibleNav label={report.label} ariaLabel="Reports" className="flex-col gap-2 rounded-[20px] bg-white p-4 shadow-tile print:hidden lg:sticky lg:top-[92px]">
+      <main className="mx-auto grid w-full max-w-[1280px] flex-1 grid-cols-1 items-start gap-4 px-6 py-5 print:block print:p-0 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-6">
+        <CollapsibleNav label={report.label} ariaLabel="Reports" className="flex-col gap-2 rounded-2xl bg-white p-4 shadow-tile print:hidden lg:sticky lg:top-[92px]">
           <NavGroup title="Sales" reports={SALES} />
           <NavGroup title="BIR" reports={BIR} />
           {settings.merchandiseEnabled && <NavGroup title="Shop inventory" reports={STOCK} />}
@@ -626,7 +645,7 @@ export function Reports() {
   );
 }
 
-const inputClass = 'h-11 rounded-xl border border-outline-variant/60 bg-white px-3 text-[14px] text-on-surface';
+const inputClass = 'h-11 field-control';
 
 function Labelled({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -654,11 +673,24 @@ function BookPicker({ code, onChange }: { code: string; onChange: (code: string)
   );
 }
 
+/** Rows grouped by one column into slices of a ring: summed values, or a count of rows. */
+function donutSlices(rows: Row[], donut: NonNullable<Report['donut']>): Slice[] {
+  const sums = new Map<string, number>();
+  for (const row of rows) {
+    const name = String(row[donut.group] ?? '').trim() || 'Not set';
+    sums.set(name, (sums.get(name) ?? 0) + (donut.value ? Math.abs(Number(row[donut.value] ?? 0)) : 1));
+  }
+  return [...sums].map(([label, value]) => ({ label, value }));
+}
+
+const countFormat = (value: number) => Math.round(value).toLocaleString();
+
 /** Named things are ranked biggest first; an ordered axis (hours, days) keeps its order. */
-function chartBars(rows: Row[], chart: NonNullable<Report['chart']>): Bar[] {
-  const ranked = chart.columns ? rows : [...rows].sort((a, b) => Number(b[chart.value]) - Number(a[chart.value]));
+function chartBars(rows: Row[], chart: NonNullable<Report['chart']>, newestFirst = false): Bar[] {
+  // An ordered axis reads oldest first even when the table lists the newest first.
+  const ranked = chart.columns ? (newestFirst ? [...rows].reverse() : rows) : [...rows].sort((a, b) => Number(b[chart.value]) - Number(a[chart.value]));
   return ranked.slice(0, chart.top ?? ranked.length).map((row) => ({
-    label: String(row[chart.label] ?? ''),
+    label: String(row[chart.label] ?? '').replace(/^\d{4}-(\d\d-\d\d).*$/, '$1'),
     value: Number(row[chart.value] ?? 0),
     note: row.receipts != null ? `${row.receipts} receipts` : undefined,
   }));
@@ -715,13 +747,24 @@ function TableReport({ report, params }: { report: Report; params: Record<string
       {(result.error || error) && <Banner icon="error">{result.error ?? error}</Banner>}
       {result.loading && <Spinner label="Running the report" />}
       {result.data && all.length === 0 && <EmptyState icon={report.icon} title="Nothing in this period" />}
-      {report.chart && rows.length > 0 && (
-        <BarChart
-          title={report.chart.title}
-          columns={report.chart.columns}
-          format={formatMoney}
-          bars={chartBars(rows, report.chart)}
-        />
+      {rows.length > 0 && (report.chart || report.donut) && (
+        <div className={`grid grid-cols-1 gap-4 print:grid-cols-2 ${report.chart && report.donut ? 'xl:grid-cols-2' : ''}`}>
+          {report.chart && (
+            <BarChart
+              title={report.chart.title}
+              columns={report.chart.columns}
+              format={report.chart.count ? countFormat : formatMoney}
+              bars={chartBars(rows, report.chart, report.newestFirst)}
+            />
+          )}
+          {report.donut && (
+            <DonutChart
+              title={report.donut.title}
+              format={report.donut.count || !report.donut.value ? countFormat : formatMoney}
+              slices={donutSlices(rows, report.donut)}
+            />
+          )}
+        </div>
       )}
       {all.length > 0 && (
         <>
@@ -731,7 +774,7 @@ function TableReport({ report, params }: { report: Report; params: Record<string
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search"
             aria-label="Search this report"
-            className="h-11 w-full max-w-sm rounded-xl border border-outline-variant/60 bg-white px-3 text-[14px] text-on-surface print:hidden"
+            className="h-11 w-full max-w-sm field-control print:hidden"
           />
           <Table
             columns={columns}
@@ -760,7 +803,7 @@ function Table({ columns, rows, onCsv, onXlsx, title }: { columns: Column[]; row
   const totals = columns.some((c) => c.kind === 'money');
 
   return (
-    <div className="rounded-[20px] bg-white p-5 shadow-tile sm:p-8 print:p-0 print:shadow-none">
+    <div className="panel p-5 sm:p-6 print:p-0 print:shadow-none">
       {(title || onCsv || onXlsx) && (
         <div className="flex items-center justify-between px-2 py-1">
           <h2 className="text-[14px] font-semibold text-on-surface">{title}</h2>
@@ -781,19 +824,19 @@ function Table({ columns, rows, onCsv, onXlsx, title }: { columns: Column[]; row
         </div>
       )}
       <div className="overflow-x-auto">
-        <table className="tnum w-full text-[13px] print:text-[10px]">
+        <table className="tnum w-full text-[14px] print:text-[10px]">
           <thead>
-            <tr className="text-left text-[12px] text-outline">
+            <tr className="bg-surface-container-low text-left text-[13px] font-bold text-on-surface-variant">
               {columns.map((c) => (
-                <th key={c.key} className={`whitespace-nowrap px-2 py-2 font-medium ${numeric(c) ? 'text-right' : ''}`}>{c.label}</th>
+                <th key={c.key} className={`whitespace-nowrap px-3 py-2.5 font-bold ${numeric(c) ? 'text-right' : ''}`}>{c.label}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {rows.map((row, i) => (
-              <tr key={i} className="border-t border-outline-variant/30">
+              <tr key={i} className="border-t border-outline-variant/30 hover:bg-surface-container-low/60">
                 {columns.map((c) => (
-                  <td key={c.key} className={`whitespace-nowrap px-2 py-2 text-on-surface ${numeric(c) ? 'text-right' : ''}`}>
+                  <td key={c.key} className={`whitespace-nowrap px-3 py-2.5 text-on-surface ${numeric(c) ? 'text-right' : ''}`}>
                     {c.kind === 'reprint' ? (
                       slipOf(row, c.key) && (
                         <button
@@ -851,9 +894,65 @@ export function figureLines(f: SalesFigures, taxLabel: string): [string, number,
   ];
 }
 
+const DAY_MS = 86_400_000;
+const isoDay = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+
+/** The period of the same length that ends the day before `from`. */
+function previousPeriod(from: string, to: string): { from: string; to: string } {
+  const start = Date.parse(`${from}T00:00:00Z`);
+  const days = Math.round((Date.parse(`${to}T00:00:00Z`) - start) / DAY_MS) + 1;
+  return { from: isoDay(start - days * DAY_MS), to: isoDay(start - DAY_MS) };
+}
+
+/** This period against the one before it: a pair of bars and the change, for the four figures a manager checks first. */
+function PeriodComparison({ now, before, range }: { now: SalesReport; before: SalesReport; range: { from: string; to: string } }) {
+  const rows = [
+    { label: 'Sales', now: now.figures.sales, before: before.figures.sales, money: true },
+    { label: 'Net sales', now: now.figures.netSales, before: before.figures.netSales, money: true },
+    { label: 'Discounts', now: now.figures.discount, before: before.figures.discount, money: true },
+    { label: 'Receipts', now: now.figures.receipts, before: before.figures.receipts, money: false },
+  ];
+  return (
+    <figure className="panel p-4 print:break-inside-avoid print:shadow-none" aria-label="Compared with the previous period">
+      <figcaption className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[14px] font-semibold text-on-surface">
+        Compared with the previous period
+        <span className="flex items-center gap-3 text-[12px] font-normal text-on-surface-variant">
+          <span className="flex items-center gap-1"><span aria-hidden className="h-2.5 w-2.5 rounded-sm bg-brand" />This period</span>
+          <span className="flex items-center gap-1"><span aria-hidden className="h-2.5 w-2.5 rounded-sm bg-outline-variant" />{range.from} to {range.to}</span>
+        </span>
+      </figcaption>
+      <div className="space-y-4">
+        {rows.map((row) => {
+          const top = Math.max(row.now, row.before, 1);
+          const change = row.before > 0 ? ((row.now - row.before) / row.before) * 100 : null;
+          const fmt = row.money ? formatMoney : countFormat;
+          return (
+            <div key={row.label} className="grid grid-cols-[110px_minmax(0,1fr)_72px] items-center gap-3 text-[14px]">
+              <span className="font-semibold text-on-surface">{row.label}</span>
+              <div className="space-y-1">
+                {[{ v: row.now, c: 'bg-brand' }, { v: row.before, c: 'bg-outline-variant' }].map(({ v, c }) => (
+                  <div key={c} className="flex items-center gap-2">
+                    <div className={`h-2.5 rounded-r-[4px] ${c}`} style={{ width: `${Math.max(0, (v / top) * 100)}%`, minWidth: v > 0 ? 2 : 0 }} />
+                    <span className="tnum text-[12px] text-on-surface-variant">{fmt(v)}</span>
+                  </div>
+                ))}
+              </div>
+              <span className={`tnum text-right text-[13px] font-bold ${change == null ? 'text-outline' : change < 0 === (row.label === 'Discounts') ? 'text-brand' : 'text-error'}`}>
+                {change == null ? 'no data' : `${change > 0 ? '+' : ''}${change.toFixed(0)}%`}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </figure>
+  );
+}
+
 function SalesSummary({ from, to }: { from: string; to: string }) {
   const { settings } = useSettings();
   const result = useAsync(() => api.report<SalesReport>('sales', { from, to }), `sales:${from}:${to}`, { keepPrevious: false });
+  const range = previousPeriod(from, to);
+  const earlier = useAsync(() => api.report<SalesReport>('sales', range), `sales:${range.from}:${range.to}`, { keepPrevious: false });
   const data = result.data;
   const csv = (name: string, columns: Column[], rows: Row[]) => () => saveCsv(`${name}-${from}_${to}`, columns, rows, settings);
   const dayColumns: Column[] = [
@@ -885,11 +984,11 @@ function SalesSummary({ from, to }: { from: string; to: string }) {
       {result.loading && <Spinner label="Running the report" />}
       {data && (
         <>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 print:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4 print:grid-cols-3">
             {figureLines(data.figures, settings.taxLabel).map(([label, value, strong]) => (
-              <div key={label} className="rounded-[20px] bg-white p-5 shadow-tile sm:p-7 print:border print:shadow-none">
-                <div className="text-[12px] text-outline">{label}</div>
-                <div className={`tnum text-[18px] ${strong ? 'font-semibold text-brand' : 'text-on-surface'}`}>{formatMoney(value)}</div>
+              <div key={label} className="panel p-4 print:border print:shadow-none">
+                <div className="text-[13px] font-semibold text-on-surface-variant">{label}</div>
+                <div className={`tnum mt-1 text-[22px] font-bold leading-7 ${strong ? 'font-semibold text-brand' : 'text-on-surface'}`}>{formatMoney(value)}</div>
               </div>
             ))}
           </div>
@@ -903,6 +1002,12 @@ function SalesSummary({ from, to }: { from: string; to: string }) {
                 format={formatMoney}
                 bars={data.days.map((d) => ({ label: d.date.slice(5), value: d.sales, note: `${d.receipts} receipts` }))}
               />
+              {earlier.data && <PeriodComparison now={data} before={earlier.data} range={range} />}
+              <div className="grid grid-cols-1 gap-4 xl:grid-cols-2 print:grid-cols-2">
+                <DonutChart title="Sales by payment method" format={formatMoney} slices={data.tenders.map((t) => ({ label: t.method, value: t.amount }))} />
+                <DonutChart title="Sales by category" format={formatMoney} slices={data.categories.map((c) => ({ label: c.category, value: c.amount }))} />
+              </div>
+              <BarChart title="Sales by seller" format={formatMoney} bars={data.sellers.map((r) => ({ label: r.name, value: r.sales, note: `${r.receipts} receipts` })).sort((a, b) => b.value - a.value)} />
               <Table title={`By day · ${data.figures.receipts} receipts`} columns={dayColumns} rows={data.days} onCsv={csv('sales-by-day', dayColumns, data.days)} />
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 print:grid-cols-2">
                 <Table title="By tender" columns={tenderColumns} rows={data.tenders as unknown as Row[]} onCsv={csv('sales-by-tender', tenderColumns, data.tenders as unknown as Row[])} />
@@ -932,7 +1037,7 @@ function ReadingList({ from, to }: { from: string; to: string }) {
       {(shifts.loading || days.loading) && <Spinner label="Loading the readings" />}
       {empty && <EmptyState icon="receipt" title="No readings in this period" />}
       {days.data && days.data.length > 0 && (
-        <div className="flex flex-col gap-1 rounded-[18px] bg-white p-2 shadow-tile">
+        <div className="flex flex-col gap-1 rounded-2xl bg-white p-2 shadow-tile">
           {days.data.map((z) => (
             <button
               key={z.id}
@@ -951,7 +1056,7 @@ function ReadingList({ from, to }: { from: string; to: string }) {
         </div>
       )}
       {shifts.data && shifts.data.length > 0 && (
-        <div className="flex flex-col gap-1 rounded-[18px] bg-white p-2 shadow-tile">
+        <div className="flex flex-col gap-1 rounded-2xl bg-white p-2 shadow-tile">
           {shifts.data.map((shift) => (
             <button
               key={shift.id}

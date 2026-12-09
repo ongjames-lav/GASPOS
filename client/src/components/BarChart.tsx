@@ -28,7 +28,7 @@ export function BarChart({ bars, format, columns = false, title }: { bars: Bar[]
     );
 
   return (
-    <figure className="rounded-[18px] bg-white p-4 shadow-tile print:break-inside-avoid print:shadow-none" aria-label={title}>
+    <figure className="rounded-2xl bg-white p-4 shadow-tile print:break-inside-avoid print:shadow-none" aria-label={title}>
       <figcaption className="mb-3 text-[14px] font-semibold text-on-surface">{title}</figcaption>
       {columns ? (
         <div className="flex h-44 items-end gap-[2px] border-b border-outline-variant/40">
@@ -39,7 +39,7 @@ export function BarChart({ bars, format, columns = false, title }: { bars: Bar[]
               onMouseEnter={() => setHover(i)}
               onMouseLeave={() => setHover(null)}
             >
-              {i === top && <span className="tnum mb-1 text-[11px] text-on-surface-variant">{format(b.value)}</span>}
+              {i === top && <span className="tnum mb-1 text-xs text-on-surface-variant">{format(b.value)}</span>}
               <div
                 className={`w-full max-w-[24px] rounded-t-[4px] ${hover === i ? 'bg-brand' : 'bg-brand/80'}`}
                 style={{ height: `${share(b.value) * 100}%`, minHeight: b.value > 0 ? 2 : 0 }}

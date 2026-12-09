@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { BarChart } from '../components/BarChart';
+import { DonutChart } from '../components/DonutChart';
 import { VarianceBar } from '../components/FuelVisuals';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
@@ -8,9 +10,10 @@ import { useAsync } from '../hooks';
 import { formatMoney } from '../format';
 import type { FuelException, FuelOutstanding, FuelReconciliation, PtsControllerEvent } from '../fuelTypes';
 
-const card = 'rounded-[20px] bg-white p-5 shadow-tile sm:p-8';
-const headings = 'bg-brand-tint px-3 py-2 font-semibold';
-const cell = 'whitespace-nowrap border-b border-surface-container px-3 py-2';
+const card = 'panel p-5 sm:p-6';
+const liters = (value: number) => `${value.toFixed(1)} L`;
+const headings = 'bg-surface-container-low px-3 py-2.5 text-[13px] font-bold text-on-surface-variant';
+const cell = 'whitespace-nowrap border-b border-surface-container px-3 py-2.5';
 // The API sends enum names ("Open"); older rows and tests may still carry the number.
 const isOpen = (status: number | string) => status === 0 || status === 'Open';
 const exceptionStatus = (status: number | string) => typeof status === 'string' ? status : ['Open', 'Approved', 'Rejected', 'Resolved'][status] ?? 'Unknown';
@@ -66,14 +69,18 @@ export function FuelReport() {
       {data && (data.shift ? <>
         <section className={card}>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <label>Station shift <select className="ml-2 rounded-lg border border-outline-variant px-3 py-2" value={data.shift.id}
+            <label>Station shift <select className="field-control h-11" value={data.shift.id}
               onChange={(event) => setShiftId(Number(event.target.value))}>
               {data.recent.map((shift) => <option key={shift.id} value={shift.id}>Shift {shift.id} · {shift.closedAt ? 'Closed' : 'Open'} · {new Date(shift.openedAt).toLocaleString()}</option>)}
             </select></label>
             <span className="text-sm text-outline">{data.shift.closedAt ? `Closed ${new Date(data.shift.closedAt).toLocaleString()}` : 'Currently open'}{data.shift.closingReason ? ` · ${data.shift.closingReason}` : ''}</span>
           </div>
+          {rows.length > 1 && <div className="mb-4 grid gap-4 xl:grid-cols-2">
+            <BarChart title="Liters dispensed by pump" format={liters} bars={rows.map((r) => ({ label: r.positionLabel, value: r.recorded }))} />
+            <DonutChart title="Share of fuel dispensed" format={liters} slices={rows.map((r) => ({ label: r.positionLabel, value: r.recorded }))} />
+          </div>}
           <h2 className="mb-3 font-semibold">Nozzle meter reconciliation</h2>
-          {rows.length ? <div className="overflow-x-auto"><table className="w-full text-left text-sm">
+          {rows.length ? <div className="overflow-x-auto"><table className="w-full text-left text-sm [&_th:nth-child(n+2)]:text-right [&_td:nth-child(n+2)]:text-right [&_td]:tnum">
             <thead><tr>{nozzleHeadings.map((label) => <th key={label} className={headings}>{label}</th>)}</tr></thead>
             <tbody>{rows.map((row) => <tr key={row.positionId}>
               <td className={cell}>{row.positionLabel}</td><td className={cell}>{row.opening.toFixed(3)}</td><td className={cell}>{row.closing?.toFixed(3) ?? '—'}</td>
@@ -86,10 +93,10 @@ export function FuelReport() {
         </section>
 
         <div className="grid gap-4 xl:grid-cols-2">
-          <section className={card}>
+          <section className={`${card} xl:col-span-2`}>
             <h2 className="mb-3 font-semibold">Tank stock check</h2>
-            {tanks.length ? <div className="overflow-x-auto"><table className="w-full text-left text-sm">
-              <thead><tr>{['Tank', 'Book (L)', 'Measured (L)', 'Difference (L)', 'Tolerance'].map((label) => <th key={label} className={headings}>{label}</th>)}</tr></thead>
+            {tanks.length ? <div className="overflow-x-auto"><table className="w-full text-left text-sm [&_th:nth-child(n+2)]:text-right [&_td:nth-child(n+2)]:text-right [&_td]:tnum">
+              <thead><tr>{['Tank', 'Book (L)', 'Measured (L)', 'Difference (L)', 'Tolerance'].map((label) => <th key={label} className={`${headings} whitespace-nowrap`}>{label}</th>)}</tr></thead>
               <tbody>{tanks.map((tank) => <tr key={tank.id}>
                 <td className={cell}>{tank.code} · {tank.name}</td><td className={cell}>{tank.bookLiters.toFixed(3)}</td>
                 <td className={cell}>{tank.observedLiters?.toFixed(3) ?? 'No reading'}</td><td className={cell}><VarianceBar value={tank.varianceLiters ?? null} scale={50} /></td>
@@ -99,7 +106,7 @@ export function FuelReport() {
           </section>
           <section className={card}>
             <h2 className="mb-3 font-semibold">Cashier till sessions</h2>
-            {tillSessions.length ? <div className="overflow-x-auto"><table className="w-full text-left text-sm">
+            {tillSessions.length ? <div className="overflow-x-auto"><table className="w-full text-left text-sm [&_th:nth-child(n+2)]:text-right [&_td:nth-child(n+2)]:text-right [&_td]:tnum">
               <thead><tr>{['Till / cashier', 'Cash received', 'Non-cash', 'Expected cash', 'Counted', 'Variance'].map((label) => <th key={label} className={headings}>{label}</th>)}</tr></thead>
               <tbody>{tillSessions.map((till) => <tr key={till.id}>
                 <td className={cell}>{till.tillLabel} · {till.cashier}<span className="block text-xs text-outline">{isOpen(till.status) ? 'Open' : 'Closed'}</span></td>
@@ -130,7 +137,7 @@ export function FuelReport() {
 
         {hasController && <section className={card}>
           <h2 className="mb-3 font-semibold">PTS-2 controller events</h2>
-          {controllerEvents.length ? <div className="overflow-x-auto"><table className="w-full text-left text-sm">
+          {controllerEvents.length ? <div className="overflow-x-auto"><table className="w-full text-left text-sm [&_th:nth-child(n+3):nth-child(-n+5)]:text-right [&_td:nth-child(n+3):nth-child(-n+5)]:text-right [&_td]:tnum">
             <thead><tr>{['Event type', 'Equipment', 'Liters', 'Price / L', 'Amount', 'Device time', 'Received', 'Status'].map((label) => <th key={label} className={headings}>{label}</th>)}</tr></thead>
             <tbody>{controllerEvents.map((event) => <tr key={event.id}>
               <td className={cell}>{event.eventType}</td><td className={cell}>{event.equipmentKey}</td><td className={cell}>{event.liters?.toFixed(3) ?? '—'}</td>
